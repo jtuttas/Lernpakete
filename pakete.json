@@ -67,5 +67,21 @@
     ],
     "zip": "pakete/quadratische-ergaenzung/Quadratische_Ergaenzung_SCORM.zip",
     "stand": "2026-12-03"
+  },
+  {
+    "slug": "byte-jagd",
+    "titel": "Byte-Jagd (Labyrinth-Spiel)",
+    "beschreibung": "Labyrinth-Spiel im MMBbS-Design: Als Cursor-Bot Bits sammeln, Bugs ausweichen und mit Patches zurückschlagen. Die Punktzahl wird an Moodle gemeldet (4.500 Punkte = 100 %, bestanden ab 2.700 Punkten, bestes Spiel zählt).",
+    "zielgruppe": "alle Klassen",
+    "lernfeld": "Spiel / Motivation",
+    "kapitel": [
+      "Spiel (eine Seite)"
+    ],
+    "kapitel_anzahl": 1,
+    "test_aufgaben": 0,
+    "bestehen_pct": 60,
+    "formate": [],
+    "zip": "pakete/byte-jagd/Byte_Jagd_SCORM.zip",
+    "stand": "2026-12-03"
   }
 ]
