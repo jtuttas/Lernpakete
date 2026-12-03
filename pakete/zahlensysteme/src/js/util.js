@@ -20,3 +20,21 @@ function distinct(count, lo, hi, minGap) {
   }
   return a;
 }
+
+/* ---------- SVG-Bausteine für Hilfegrafiken (Farben kommen aus style.css) ----------
+   Klassen: rect.c (Zelle), rect.h (Kopfzelle), rect.e (leeres Feld zum Ausfüllen, gestrichelt),
+            text.t (zentriert), text.s (klein, gedämpft), text.l (linksbündig), line.a/path.a (Pfeil, Akzent) */
+var svgSeq = 0;
+function svgBox(w, h, inner, label) {
+  var id = 'arr' + (++svgSeq) + Math.random().toString(36).slice(2, 6);   // eindeutige Marker-ID je Grafik
+  inner = inner.replace(/#ARR/g, '#' + id);
+  return '<svg class="qsvg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" style="max-width:100%;height:auto" role="img" aria-label="' + esc(label || 'Hilfegrafik') + '">' +
+    '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>' + inner + '</svg>';
+}
+function svgCell(x, y, w, h, txt, cls, tcls) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + (cls || 'c') + '"/>' +
+    (txt !== undefined && txt !== '' ? '<text x="' + (x + w / 2) + '" y="' + (y + h / 2) + '" class="' + (tcls || 't') + '">' + txt + '</text>' : '');
+}
+function svgText(x, y, txt, cls) { return '<text x="' + x + '" y="' + y + '" class="' + (cls || 'l') + '">' + txt + '</text>'; }
+function svgArrow(x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="a" marker-end="url(#ARR)"/>'; }
+function svgPath(d) { return '<path d="' + d + '" class="a" fill="none" marker-end="url(#ARR)"/>'; }

@@ -1,6 +1,6 @@
 # Zahlensysteme: binär, oktal, hexadezimal
 
-Stellenwertsysteme, Dual-, Oktal- und Hexadezimalsystem mit Bitschaltern, Divisionsrest-Animation, chmod-Rechner, Farbmischer, Umrechnungstraining und Abschlusstest in neun Aufgabenformaten.
+Stellenwertsysteme, Dual-, Oktal- und Hexadezimalsystem mit Bitschaltern, Divisionsrest-Animation, chmod-Rechner, Farbmischer, Umrechnungstraining und Abschlusstest in neun Aufgabenformaten – mit Hilfegrafiken zu Rechen- und Umwandlungsaufgaben.
 
 - **Zielgruppe:** FIAE, FISI, FIDP
 - **Lernfeld:** Grundstufe (1. Ausbildungsjahr)

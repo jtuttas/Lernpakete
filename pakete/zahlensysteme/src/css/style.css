@@ -273,3 +273,21 @@ p.cloze select{padding:.15rem .4rem;margin:0 .2rem}
 .fb ul,.fb ol{margin:.3rem 0;padding-left:1.3rem}
 .q .bits button:disabled{cursor:default}
 @media (max-width:600px){.mrow{grid-template-columns:1fr}.mrow .arr{display:none}}
+
+/* ---------- Hilfegrafiken ---------- */
+details.qfig{margin:.3rem 0 .7rem;border:1px dashed var(--line);border-radius:4px;padding:.3rem .7rem;background:#010601}
+details.qfig > summary{font-size:.85rem;color:var(--g3);font-weight:700}
+details.qfig > summary::before{content:"// ";color:var(--muted)}
+details.qfig .figbox{overflow-x:auto;padding:.5rem 0 .2rem}
+.qsvg rect.c{fill:#010601;stroke:var(--line)}
+.qsvg rect.h{fill:var(--card2);stroke:var(--g)}
+.qsvg rect.e{fill:none;stroke:var(--orange);stroke-dasharray:4 3}
+.qsvg text{font-family:var(--mono);dominant-baseline:central}
+.qsvg text.t{fill:var(--g3);font-size:15px;text-anchor:middle}
+.qsvg text.tb{fill:var(--g);font-size:16px;font-weight:700;text-anchor:middle}
+.qsvg text.s{fill:var(--muted);font-size:11px;text-anchor:middle}
+.qsvg text.l{fill:var(--g3);font-size:13px;text-anchor:start}
+.qsvg text.q{fill:var(--orange);font-size:14px;text-anchor:middle}
+.qsvg line.a,.qsvg path.a{stroke:var(--orange);stroke-width:2}
+.qsvg path.ah{fill:var(--orange)}
+.qsvg line.r{stroke:var(--g);stroke-width:1.5}

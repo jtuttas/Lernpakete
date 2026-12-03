@@ -167,7 +167,7 @@ var GEN = {
       if (b === 16 && h.length === 2 && h[0] !== h[1] && Math.random() < 0.5) shown = parseInt(h[1] + h[0], 16);
       else { var c = [1, -1, 16, -16, 10, -10, 2, -2]; do { shown = n + c[rnd(0, c.length - 1)]; } while (shown <= 0 || shown === n); }
     }
-    return { type: 'tf', q: 'Stimmt diese Gleichung? <span class="mono">' + showNum(n, b) + ' = ' + shown + '₁₀</span>', truth: truth,
+    return { type: 'tf', n: n, b: b, q: 'Stimmt diese Gleichung? <span class="mono">' + showNum(n, b) + ' = ' + shown + '₁₀</span>', truth: truth,
       expl: '<div class="way">' + wayToDec(fmt(n, b), b) + '</div>' };
   },
   tfFact: function () { var f = TF_FACTS[rnd(0, TF_FACTS.length - 1)]; return { type: 'tf', q: f[0], truth: f[1], expl: f[2] }; },
@@ -224,7 +224,7 @@ var GEN = {
   },
   fAdd: function () {
     var a, b; do { a = rnd(20, 120); b = rnd(20, 120); } while (!(a & b));
-    return { type: 'fill', q: 'Berechne die binäre Addition <span class="mono">' + groupStr(fmt(a, 2, 8), 4) + '₂ + ' + groupStr(fmt(b, 2, 8), 4) + '₂</span> und gib das Ergebnis binär an.',
+    return { type: 'fill', a: a, b2: b, q: 'Berechne die binäre Addition <span class="mono">' + groupStr(fmt(a, 2, 8), 4) + '₂ + ' + groupStr(fmt(b, 2, 8), 4) + '₂</span> und gib das Ergebnis binär an.',
       base: 2, ans: a + b, way: 'Stellenweise von rechts addieren, 1 + 1 = 0 Übertrag 1.<br>Kontrolle dezimal: ' + a + ' + ' + b + ' = ' + (a + b) + ' = <b>' + showNum(a + b, 2) + '</b>',
       hint: function (v) { return v === (a | b) ? 'Das ist eine bitweise ODER-Verknüpfung – bei 1 + 1 fehlt der Übertrag.' : v === (a ^ b) ? 'Bei 1 + 1 hast du 0 geschrieben, aber den Übertrag in die nächste Stelle vergessen.' : ''; } };
   },
@@ -266,7 +266,7 @@ var GEN = {
   perf: function () {
     var t = rnd(17, 250), f = rnd(0, 2);
     var shown = f === 0 ? '<code>0x' + fmt(t, 16) + '</code>' : f === 1 ? '<span class="mono">' + fmt(t, 8) + '₈</span>' : '<span class="mono">' + t + '₁₀</span>';
-    return { type: 'perf', q: 'Stelle mit den Bitschaltern den Wert ' + shown + ' ein.', target: t,
+    return { type: 'perf', f: f, q: 'Stelle mit den Bitschaltern den Wert ' + shown + ' ein.', target: t,
       way: f === 0 ? wayUngroup(t, 4) : f === 1 ? wayUngroup(t, 3) : wayFromDec(t, 2) };
   },
   /* --- Lückentext --- */
@@ -295,9 +295,128 @@ var GEN = {
   }
 };
 // numeric/fill-Aufgaben mit Zahlensystem-Prüfung und Bitschalter-Aufgaben ausstatten
+
+/* ---------- Hilfegrafiken: zeigen nur Struktur und Angaben der Aufgabe, nie das Ergebnis ---------- */
+function figPlace(digits, b) {
+  digits = digits.replace(/^0+(?=.)/, '');
+  var n = digits.length, cw = 56, lw = 122, rh = 34, y0 = 6, inner = '';
+  ['Stelle', 'Stellenwert', 'Ziffer', 'Ziffer × Wert'].forEach(function (r, i) { inner += svgText(4, y0 + i * rh + (rh - 6) / 2, r); });
+  for (var k = 0; k < n; k++) {
+    var p = n - 1 - k, x = lw + k * cw;
+    inner += svgCell(x, y0, cw - 6, rh - 6, b + sup(p), 'h');
+    inner += svgCell(x, y0 + rh, cw - 6, rh - 6, String(Math.pow(b, p)));
+    inner += svgCell(x, y0 + 2 * rh, cw - 6, rh - 6, digits[k], 'c', 'tb');
+    inner += svgCell(x, y0 + 3 * rh, cw - 6, rh - 6, '?', 'e', 'q');
+  }
+  inner += svgText(lw, y0 + 4 * rh + 10, 'Alle Felder der letzten Zeile addieren', 'l');
+  return svgBox(lw + n * cw + 6, y0 + 4 * rh + 24, inner, 'Stellenwerttafel zur Basis ' + b);
+}
+function figHexLegend() {
+  var inner = svgText(4, 17, 'Hexziffern:');
+  'ABCDEF'.split('').forEach(function (c, i) { inner += svgCell(100 + i * 62, 4, 56, 26, c + '=' + (10 + i)); });
+  return svgBox(100 + 6 * 62 + 4, 36, inner, 'Werte der Hexziffern A bis F');
+}
+function figDiv(n, b) {
+  var st = divSteps(n, b).length, rh = 52, inner = '';
+  for (var i = 0; i < st; i++) {
+    var y = 6 + i * rh, hgt = rh - 10;
+    inner += i === 0 ? svgCell(6, y, 72, hgt, String(n), 'c', 'tb') : svgCell(6, y, 72, hgt, '', 'e');
+    inner += svgText(86, y + hgt / 2, ': ' + b + ' =');
+    inner += svgCell(150, y, 72, hgt, '', 'e');
+    inner += svgText(232, y + hgt / 2, 'Rest');
+    inner += svgCell(276, y, 52, hgt, '', 'e');
+    if (i < st - 1) inner += svgPath('M186 ' + (y + hgt) + ' V' + (y + hgt + 5) + ' H42 V' + (y + rh - 2));
+  }
+  var hh = 6 + st * rh;
+  inner += svgArrow(352, hh - 14, 352, 10) + svgText(364, hh / 2 - 8, 'Reste von unten') + svgText(364, hh / 2 + 10, 'nach oben lesen');
+  return svgBox(500, hh, inner, 'Schema Divisionsrestverfahren');
+}
+function figNibbles(digits, g, label) {
+  var gw = g * 36, inner = '', w = 6;
+  digits.split('').forEach(function (d, k) {
+    var x = 6 + k * (gw + 22);
+    inner += svgCell(x, 6, gw - 4, 30, d, 'h', 'tb');
+    for (var j = 0; j < g; j++) {
+      inner += svgText(x + j * 36 + 16, 50, String(Math.pow(2, g - 1 - j)), 's');
+      inner += svgCell(x + j * 36, 60, 32, 32, '', 'e');
+    }
+    w = x + gw + 6;
+  });
+  return svgBox(w, 100, inner, label || 'Schablone: jede Ziffer in ' + g + ' Bit');
+}
+function figWeights(g) {
+  var inner = '';
+  for (var j = 0; j < g; j++) inner += svgCell(6 + j * 54, 6, 48, 28, String(Math.pow(2, g - 1 - j)), 'h');
+  return svgBox(6 + g * 54, 40, inner, 'Stellenwerte der Binärstellen');
+}
+function figChmod() {
+  var inner = '', cols = ['r (4)', 'w (2)', 'x (1)', 'Summe'];
+  cols.forEach(function (c, i) { inner += svgCell(104 + i * 74, 6, 68, 28, c, 'h'); });
+  ['Besitzer', 'Gruppe', 'Andere'].forEach(function (r, k) {
+    var y = 40 + k * 36;
+    inner += svgText(4, y + 14, r);
+    for (var i = 0; i < 4; i++) inner += svgCell(104 + i * 74, y, 68, 30, i === 3 ? '?' : '', 'e', 'q');
+  });
+  return svgBox(104 + 4 * 74 + 4, 150, inner, 'Raster für chmod-Rechte');
+}
+function figAdd(a, b) {
+  var A = fmt(a, 2, 8), B = fmt(b, 2, 8), cw = 34, lx = 86, inner = '';
+  inner += svgText(4, 20, 'Übertrag');
+  for (var k = 0; k < 8; k++) {
+    var x = lx + k * cw + (k > 3 ? 10 : 0);
+    inner += svgCell(x, 8, cw - 6, 24, '', 'e');
+    inner += svgCell(x, 40, cw - 6, 28, A[k], 'c', 'tb');
+    inner += svgCell(x, 74, cw - 6, 28, B[k], 'c', 'tb');
+    inner += svgCell(x, 120, cw - 6, 28, '', 'e');
+  }
+  inner += svgText(60, 88, '+', 'l') + '<line x1="' + lx + '" y1="110" x2="' + (lx + 8 * cw + 6) + '" y2="110" class="r"/>' + svgText(60, 134, '=', 'l');
+  inner += svgText(4, 168, 'Regeln: 0+0=0 · 0+1=1 · 1+1=0 Übertrag 1 · 1+1+1=1 Übertrag 1');
+  return svgBox(lx + 8 * cw + 20 > 560 ? lx + 8 * cw + 20 : 560, 180, inner, 'Spaltenschema binäre Addition');
+}
+function figRGB(hex) {
+  var d = hex.replace('#', '').toUpperCase().split(''), inner = svgCell(6, 6, 34, 36, '#', 'h', 'tb');
+  ['Rot', 'Grün', 'Blau'].forEach(function (c, i) {
+    var x = 50 + i * 92;
+    inner += svgCell(x, 6, 40, 36, d[2 * i], 'c', 'tb') + svgCell(x + 42, 6, 40, 36, d[2 * i + 1], 'c', 'tb');
+    inner += svgText(x + 41, 56, c, 's');
+  });
+  return svgBox(330, 66, inner, 'Aufbau eines Farbcodes #RRGGBB');
+}
+function figPlaceOverview() {
+  var rows = [['binär', [128, 64, 32, 16, 8, 4, 2, 1]], ['oktal', [64, 8, 1]], ['hex', [256, 16, 1]], ['dezimal', [100, 10, 1]]], inner = '';
+  rows.forEach(function (r, k) {
+    var y = 6 + k * 34; inner += svgText(4, y + 13, r[0]);
+    r[1].forEach(function (v, i) { inner += svgCell(84 + i * 50, y, 46, 26, String(v)); });
+  });
+  return svgBox(84 + 8 * 50 + 4, 6 + 4 * 34, inner, 'Stellenwerte der vier Zahlensysteme');
+}
+var FIGS = {
+  tfConv: function (it) { return { svg: figPlace(fmt(it.n, it.b), it.b) + (it.b === 16 ? figHexLegend() : '') }; },
+  sFarbe: function () { return { svg: figRGB('#00B000') }; },
+  nBin: function (it) { return { svg: figPlace(fmt(it.ans, 2), 2) }; },
+  nHex: function (it) { return { svg: figPlace(fmt(it.ans, 16), 16) + figHexLegend() }; },
+  nOkt: function (it) { return { svg: figPlace(fmt(it.ans, 8), 8) }; },
+  fDecHex: function (it) { return { svg: figDiv(it.ans, 16) + figHexLegend() }; },
+  fHexBin: function (it) { return { svg: figNibbles(fmt(it.ans, 16), 4) + figHexLegend() }; },
+  fChmod: function () { return { svg: figChmod() }; },
+  fAdd: function (it) { return { svg: figAdd(it.a, it.b2) }; },
+  matchVals: function () { return { svg: figWeights(8), note: 'Addiere die Stellenwerte aller Stellen, an denen eine 1 steht.' }; },
+  matchNibble: function () { return { svg: figWeights(4) + figHexLegend() }; },
+  seqNums: function () { return { svg: figPlaceOverview(), note: 'Tipp: Rechne alle Zahlen zuerst ins Dezimalsystem um.' }; },
+  perf: function (it) {
+    if (it.f === 0) return { svg: figNibbles(fmt(it.target, 16), 4) + figHexLegend() };
+    if (it.f === 1) return { svg: figNibbles(fmt(it.target, 8), 3), note: 'Jede Oktalziffer entspricht 3 Bit. Bei 8 Schaltern hat die linke Gruppe nur 2 Bit.' };
+    return null;   // Dezimalziel: Stellenwerte stehen schon unter den Schaltern
+  }
+};
+
 Object.keys(GEN).forEach(function (k) {
   var f = GEN[k];
-  GEN[k] = function () { var it = f(); if (it.base) addBaseCheck(it); if (it.type === 'perf') addBitPerf(it); return it; };
+  GEN[k] = function () {
+    var it = f(); if (it.base) addBaseCheck(it); if (it.type === 'perf') addBitPerf(it);
+    var fg = FIGS[k] && FIGS[k](it); if (fg) { it.fig = fg.svg; it.figNote = fg.note; }
+    return it;
+  };
 });
 
 /* ---------- Modul-Konfiguration ---------- */

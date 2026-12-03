@@ -96,6 +96,8 @@ function renderItem(it, box, num) {
   var qtext = it.type === 'cloze' ? 'Wähle in jeder Lücke den passenden Begriff.' : it.q;
   if (it.type === 'multi') qtext += ' <span class="hint">(mehrere Antworten möglich)</span>';
   h += '<div class="qh">' + (num ? '<span class="qn">' + num + '</span>' : '') + '<span class="qtype">' + TYPE_LABEL[it.type] + '</span><br>' + qtext + '</div>';
+  if (it.fig) h += '<details class="qfig"' + (it.figOpen ? ' open' : '') + '><summary>Hilfegrafik</summary><div class="figbox">' + it.fig + '</div>' +
+    (it.figNote ? '<div class="hint">' + it.figNote + '</div>' : '') + '</details>';
   if (it.type === 'tf') {
     h += '<div class="tfrow"><label class="opt"><input type="radio" name="' + nm + '" value="t"> Wahr</label><label class="opt"><input type="radio" name="' + nm + '" value="f"> Falsch</label></div>';
   } else if (it.type === 'single' || it.type === 'multi') {
@@ -377,8 +379,31 @@ function autoSolve(it) {
   if (it.type === 'cloze') q('select').forEach(function (s) { s.value = it.parts[+s.dataset.k].a; });
   if (it.type === 'likert') q('input')[0].checked = true;
 }
+function figLeak(it, pattern) {
+  // Text der Grafik (ohne Tags) darf die Lösung nicht enthalten
+  var txt = ' ' + String(it.fig).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') + ' ';
+  var cand = [];
+  if (it.type === 'numeric' || it.type === 'fill' || it.type === 'perf') cand = [pattern, it.solution && String(it.solution).replace(/<[^>]+>/g, '')].concat(it.type === 'fill' && !it.check ? [].concat(it.ans) : []);
+  if (it.type === 'single') {
+    // Lösung gilt nur als verraten, wenn die richtige Option, aber keine falsche in der Grafik steht
+    var hit = function (t) { t = String(t).replace(/<[^>]+>/g, '').trim(); return t.length > 1 && txt.indexOf(t) >= 0; };
+    var okT = it.opts.filter(function (o) { return o.ok; }).map(function (o) { return o.t; });
+    if (okT.some(hit) && !it.opts.some(function (o) { return !o.ok && hit(o.t); })) return 'nur die richtige Option steht in der Grafik';
+  }
+  for (var i = 0; i < cand.length; i++) {
+    var c = String(cand[i] == null ? '' : cand[i]).replace(/<[^>]+>/g, '').trim();
+    if (c.length < 2) continue;
+    var re = new RegExp('(^|[^0-9A-Za-z])' + c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^0-9A-Za-z])', 'i');
+    if (re.test(txt)) return '„' + c + '“ steht in der Grafik';
+  }
+  if (it.type === 'seq' && it.items.length > 2) {
+    var pos = it.items.map(function (t) { return txt.indexOf(String(t).replace(/<[^>]+>/g, '')); });
+    if (pos.every(function (x) { return x >= 0; }) && pos.every(function (x, k) { return !k || x > pos[k - 1]; })) return 'Reihenfolge in der Grafik';
+  }
+  return '';
+}
 function selftest(rounds) {
-  var issues = [], box = document.createElement('div'), names = Object.keys(MODULE.gen);
+  var figs = {}, issues = [], box = document.createElement('div'), names = Object.keys(MODULE.gen);
   document.body.appendChild(box);
   MODULE.testSet.concat(MODULE.testExtra || []).forEach(function (n) { if (!MODULE.gen[n]) issues.push('testSet: unbekannter Generator ' + n); });
   Object.keys(MODULE.typeGens || {}).forEach(function (t) { MODULE.typeGens[t].forEach(function (n) { if (!MODULE.gen[n]) issues.push('typeGens: unbekannter Generator ' + n); }); });
@@ -394,11 +419,16 @@ function selftest(rounds) {
         var r = evalItem(it);
         if (!r.answered || (it.type !== 'likert' && !r.ok)) { issues.push(name + ': korrekte Lösung wird nicht als richtig erkannt'); break; }
         if (r.resp.length > 255 || r.pattern.length > 255) issues.push(name + ': Antwort/Pattern > 255 Zeichen (SCORM 1.2)');
+        if (it.fig) {
+          figs[name] = true;
+          var leak = figLeak(it, r.pattern);
+          if (leak) { issues.push(name + ': Hilfegrafik verrät die Lösung (' + leak + ')'); break; }
+        }
       } catch (e) { issues.push(name + ': Fehler ' + e.message); break; }
     }
   });
   box.remove();
-  return { generators: names.length, issues: issues };
+  return { generators: names.length, withFigure: Object.keys(figs).length, issues: issues };
 }
 if (/[?&]selftest/.test(location.search)) {
   window.__selftest = selftest(30);
