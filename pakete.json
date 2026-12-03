@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "zahlensysteme",
+    "titel": "Zahlensysteme: binär, oktal, hexadezimal",
+    "beschreibung": "Stellenwertsysteme, Dual-, Oktal- und Hexadezimalsystem mit Bitschaltern, Divisionsrest-Animation, chmod-Rechner, Farbmischer, Umrechnungstraining und Abschlusstest in neun Aufgabenformaten.",
+    "zielgruppe": "FIAE, FISI, FIDP",
+    "lernfeld": "Grundstufe (1. Ausbildungsjahr)",
+    "kapitel": [
+      "Start & Lernziele",
+      "Stellenwertsysteme",
+      "Dualsystem (binär)",
+      "Umrechnen mit dem Dezimalsystem",
+      "Oktalsystem",
+      "Hexadezimalsystem",
+      "Umrechnungswege & Rechner",
+      "Training: Umrechnen",
+      "Training: Zuordnen",
+      "Training: Aufgabenmix",
+      "Abschlusstest"
+    ],
+    "kapitel_anzahl": 11,
+    "test_aufgaben": 16,
+    "bestehen_pct": 60,
+    "formate": [
+      "Lückentext",
+      "Eingabe",
+      "Zuordnung",
+      "Multiple Choice",
+      "Zahleneingabe",
+      "Handlung/Simulation",
+      "Reihenfolge",
+      "Single Choice",
+      "Wahr/Falsch"
+    ],
+    "zip": "pakete/zahlensysteme/Zahlensysteme_SCORM.zip",
+    "stand": "2026-12-03"
+  }
+]

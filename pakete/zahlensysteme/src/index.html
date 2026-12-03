@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahlensysteme: binär, oktal, hexadezimal</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="rain" aria-hidden="true">ﾊﾐ 01001101 ｦｱ 0110 ﾝ 1100 ｷｺ 0101 ﾘ 1010 ｿ 0011 ﾅ 1101 ﾆ 0100 ﾔ 1110 ﾑ アサ 0010 ﾎ 1011 ｴｵ 0111 0x1F 0o17 ﾊ 1111 ｷ 0xFF ﾝ 0b1010 ｱ 0101 ﾘ 1100 ｿ 0011 ﾅ 1101</div>
+    <div class="bar">
+      <button class="menu-btn" id="menuBtn" aria-label="Inhaltsverzeichnis">☰</button>
+      <span class="logo">0x1F</span>
+      <h1><span class="prompt">root@mmbbs:~$</span> ./zahlensysteme <span id="hdrPage">--kapitel=1</span><span class="cursor" aria-hidden="true"></span></h1>
+      <span class="lms-state" id="lmsState"></span>
+      <div class="progress" title="Fortschritt"><span id="progressBar"></span></div>
+    </div>
+  </header>
+
+  <nav class="toc" id="toc" aria-label="Inhalt"><ol id="tocList"></ol></nav>
+
+  <main id="main">
+<noscript><div class="box warn"><strong>JavaScript benötigt</strong>Bitte aktiviere JavaScript, damit die Übungen funktionieren.</div></noscript>
+
+<!-- ============ 1 START ============ -->
+<section class="page" data-title="Start &amp; Lernziele" data-group="Einstieg">
+  <h2 class="hidden">Zahlensysteme – Start</h2>
+  <div class="hero">
+    <div class="rain" aria-hidden="true">ﾊﾐ 01001101 ｦｱ 0110 ﾝ 1100 ｷｺ 0101 ﾘ 1010 ｿ 0011 ﾅ 1101 ﾆ 0100 ﾔ 1110 ﾑ アサ 0010 ﾎ 1011 ｴｵ 0111 ﾊ 1111 ｷ 0110 ﾝ 1010</div>
+    <div class="prompt">&gt; root@mmbbs:~$ ./start --modul=zahlensysteme --basis=2,8,16<span class="cursor" aria-hidden="true"></span></div>
+    <div class="stage">
+      <canvas id="rainCanvas" aria-hidden="true"></canvas>
+      <div class="title"><span class="t1">ZAHLENSYSTEME</span><span class="t2">BINÄR · OKTAL · HEXADEZIMAL <span class="o">m</span></span></div>
+    </div>
+    <div class="sub">
+      <div class="l1">Wie Computer zählen – und wie du ihre Zahlen liest, umrechnest und anwendest.</div>
+      <div class="l2">// Im Rechner gibt es nur 0 und 1. Alles andere – Farben, Dateirechte, Adressen – ist eine andere <span style="color:var(--g2)">Darstellung</span> derselben Bits. Nimm die rote Pille – wir zeigen dir den Rest.</div>
+    </div>
+  </div>
+
+  <div class="cmd">&gt; trace --der-rote-faden</div>
+  <div class="flow">
+    <span class="st">Stellenwerte</span><span class="ar">&#9656;</span>
+    <span class="st">Binär</span><span class="ar">&#9656;</span>
+    <span class="st">Oktal &amp; Hex</span><span class="ar">&#9656;</span>
+    <span class="st">Kurz-Checks &amp; Training</span><span class="ar">&#9656;</span>
+    <span class="st">Abschlusstest</span>
+  </div>
+
+  <div class="box scenario">
+    <strong>&gt; cat ./ausgangssituation.txt</strong>
+    Du hast deine Ausbildung zur Fachinformatikerin bzw. zum Fachinformatiker für Anwendungsentwicklung bei der <b>Change-IT GmbH</b> begonnen. Schon in der ersten Woche begegnen dir seltsame Zahlen:
+    <ul>
+      <li>Im Styleguide steht die Firmenfarbe <code>#1E6FB8</code>.</li>
+      <li>Dein Ausbilder setzt auf dem Linux-Webserver Dateirechte mit <code>chmod 750 deploy.sh</code>.</li>
+      <li>Im Debugger tauchen Speicheradressen wie <code>0x7FFE3A10</code> auf.</li>
+      <li>Auf dem neuen Switch klebt die MAC-Adresse <code>00:1A:2B:3C:4D:5E</code>.</li>
+    </ul>
+    Hinter all dem stecken <b>Zahlensysteme</b>. In diesem Modul lernst du, sie zu lesen, umzurechnen und sicher anzuwenden.
+  </div>
+
+  <div class="cmd">&gt; cat ./lernziele.md</div>
+  <p class="comment">Nach Bearbeitung dieses Moduls kannst du …</p>
+  <ul class="goals">
+    <li>den Aufbau von Stellenwertsystemen (Basis, Ziffernvorrat, Stellenwert) erklären,</li>
+    <li>Zahlen zwischen Dezimal-, Dual-, Oktal- und Hexadezimalsystem umrechnen,</li>
+    <li>Binärzahlen durch Gruppieren schnell in Oktal- und Hexadezimalzahlen überführen (und umgekehrt),</li>
+    <li>binäre Zahlen addieren,</li>
+    <li>typische Anwendungen in der IT erkennen und deuten (Farbcodes, Dateirechte, MAC-Adressen, Speicheradressen).</li>
+  </ul>
+
+  <div class="cmd">&gt; ls ./modul</div>
+  <div class="tiles">
+    <div class="tile"><div class="n">1</div><div class="h">Info &amp; Ausprobieren</div><div class="s">[ Kapitel 2–7 ]</div></div>
+    <div class="tile"><div class="n">2</div><div class="h">Training mit Feedback</div><div class="s">[ Kapitel 8–10 + Kurz-Checks · unbewertet ]</div></div>
+    <div class="tile"><div class="n">3</div><div class="h">Abschlusstest</div><div class="s">[ Kapitel 11 · geht an Moodle ]</div></div>
+  </div>
+  <div class="box warn"><strong>&gt; ./abschlusstest --info</strong>Der Abschlusstest wird an Moodle übermittelt. Bestanden hast du ab <b>60 %</b>. Du kannst ihn wiederholen; gewertet wird dein bestes Ergebnis. Die Zahlen im Test werden bei jedem Versuch neu erzeugt.</div>
+</section>
+
+<!-- ============ 2 STELLENWERTSYSTEME ============ -->
+<section class="page" data-title="Stellenwertsysteme" data-sub="Basis, Ziffernvorrat, Stellenwert – das Prinzip hinter allen Zahlensystemen" data-group="Grundlagen">
+  <h2>Stellenwertsysteme</h2>
+  <p class="lead">Unser Dezimalsystem ist ein <b>Stellenwertsystem</b>: Der Wert einer Ziffer hängt davon ab, <i>an welcher Stelle</i> sie steht. Die „3“ in 300 ist mehr wert als die „3“ in 30.</p>
+
+  <p>Jedes Stellenwertsystem wird durch seine <b>Basis B</b> festgelegt:</p>
+  <ul>
+    <li>Es gibt genau <b>B verschiedene Ziffern</b>: 0 bis B − 1.</li>
+    <li>Die Stellen haben von rechts nach links die Werte <b>B⁰, B¹, B², B³, …</b></li>
+    <li>Der Wert einer Zahl ist die Summe aus <i>Ziffer × Stellenwert</i> aller Stellen.</li>
+  </ul>
+
+  <div class="box merke"><strong>&gt; Beispiel Dezimalsystem (B = 10)</strong>
+    <span class="mono">2503₁₀ = 2·10³ + 5·10² + 0·10¹ + 3·10⁰ = 2000 + 500 + 0 + 3</span>
+  </div>
+
+  <h3>Die vier Systeme der IT im Überblick</h3>
+  <div class="scroll-x">
+  <table class="data">
+    <tr><th class="l">System</th><th>Basis</th><th>Ziffern</th><th>Bits je Ziffer</th><th class="l">typischer Einsatz</th></tr>
+    <tr><td class="l">Dualsystem (binär)</td><td>2</td><td class="mono">0, 1</td><td>1</td><td class="l">interne Darstellung im Rechner, Bitmasken</td></tr>
+    <tr><td class="l">Oktalsystem</td><td>8</td><td class="mono">0 – 7</td><td>3</td><td class="l">Unix-/Linux-Dateirechte (<code>chmod</code>)</td></tr>
+    <tr><td class="l">Dezimalsystem</td><td>10</td><td class="mono">0 – 9</td><td>–</td><td class="l">Alltag, Benutzeroberflächen</td></tr>
+    <tr><td class="l">Hexadezimalsystem</td><td>16</td><td class="mono">0 – 9, A – F</td><td>4</td><td class="l">Farben, Speicheradressen, MAC, IPv6, Unicode</td></tr>
+  </table>
+  </div>
+
+  <h3>Schreibweisen – woran erkenne ich das System?</h3>
+  <div class="scroll-x">
+  <table class="data">
+    <tr><th>System</th><th>Index (Mathe/Schule)</th><th>Präfix (Programmiersprachen)</th><th>weitere</th></tr>
+    <tr><td>binär</td><td class="mono">1011₂</td><td class="mono">0b1011</td><td class="mono">1011b</td></tr>
+    <tr><td>oktal</td><td class="mono">17₈</td><td class="mono">0o17 (Python), 017 (C, Java)</td><td>–</td></tr>
+    <tr><td>dezimal</td><td class="mono">42₁₀</td><td class="mono">42</td><td>–</td></tr>
+    <tr><td>hexadezimal</td><td class="mono">FF₁₆</td><td class="mono">0xFF</td><td class="mono">FFh, #FF (CSS), $FF</td></tr>
+  </table>
+  </div>
+  <div class="box warn"><strong>&gt; WARNUNG: Falle</strong>In C und Java ist <code>017</code> <b>nicht</b> siebzehn, sondern eine Oktalzahl (= 15₁₀)! Eine führende Null kann also den Wert verändern.</div>
+
+  <div class="card" id="decomp">
+    <div class="card-title">Ausprobieren: Zahl in Stellenwerte zerlegen</div>
+    <div class="row">
+      <label for="decompIn">Zahl</label>
+      <input type="text" id="decompIn" class="mono" value="1011" size="14">
+      <label for="decompBase">Basis</label>
+      <select id="decompBase">
+        <option value="2" selected>2 (binär)</option>
+        <option value="8">8 (oktal)</option>
+        <option value="10">10 (dezimal)</option>
+        <option value="16">16 (hexadezimal)</option>
+      </select>
+    </div>
+    <div class="out" id="decompOut"></div>
+  </div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="clozeSys,sBasis,tfFact">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ 3 DUALSYSTEM ============ -->
+<section class="page" data-title="Dualsystem (binär)" data-sub="Bits, Bytes, Zweierpotenzen und binäre Addition" data-group="Grundlagen">
+  <h2>Das Dualsystem (Binärsystem)</h2>
+  <p class="lead">Ein Computer kennt auf unterster Ebene nur zwei Zustände: Strom an oder aus, magnetisiert oder nicht, Licht oder kein Licht. Deshalb rechnet er im <b>Dualsystem</b> mit der Basis 2 und den Ziffern <b>0</b> und <b>1</b>.</p>
+
+  <div class="grid2">
+    <div class="box merke"><strong>Einheiten</strong>
+      <b>Bit</b> = eine Binärstelle (0 oder 1)<br>
+      <b>Nibble</b> = 4 Bit (= 1 Hexziffer)<br>
+      <b>Byte</b> = 8 Bit (= 2 Hexziffern)
+    </div>
+    <div class="box merke"><strong>Wertebereich mit n Bit</strong>
+      Anzahl Werte: <b>2ⁿ</b><br>
+      größter Wert (ohne Vorzeichen): <b>2ⁿ − 1</b><br>
+      Beispiel 8 Bit: 256 Werte, 0 … 255
+    </div>
+  </div>
+
+  <h3>Stellenwerte – die Zweierpotenzen</h3>
+  <div class="scroll-x">
+  <table class="data mono" id="pow2"></table>
+  </div>
+  <div class="box tip"><strong>&gt; Profi-Tipp</strong>Lerne die Zweierpotenzen bis 2¹⁰ = 1024 auswendig. Damit rechnest du fast jede Umwandlung im Kopf.</div>
+
+  <div class="card" id="bitbox">
+    <div class="card-title">Ausprobieren: Bits schalten (8 Bit = 1 Byte)</div>
+    <p>Klicke auf die Bits, um sie ein- oder auszuschalten. Unter jedem Bit steht sein Stellenwert.</p>
+    <div class="bits" id="bits"></div>
+    <div class="readout">
+      <div><span>binär</span><b id="roBin">0000 0000</b></div>
+      <div><span>dezimal</span><b id="roDec">0</b></div>
+      <div><span>oktal</span><b id="roOct">0</b></div>
+      <div><span>hexadezimal</span><b id="roHex">00</b></div>
+    </div>
+    <div class="row" style="margin-top:.8rem">
+      <button class="btn secondary" id="bitsClear">Alle aus</button>
+      <button class="btn secondary" id="bitsAll">Alle an</button>
+      <button class="btn secondary" id="bitsInv">Invertieren</button>
+    </div>
+  </div>
+
+  <div class="card exercise">
+    <div class="card-title">Übung: Stelle die Zielzahl ein</div>
+    <p>Schalte die Bits oben so, dass die angezeigte Dezimalzahl erreicht wird. Tipp: Beginne beim größten Stellenwert, der noch „hineinpasst“.</p>
+    <div class="row"><span class="task">Zielzahl: <b class="mono" id="bitTarget">–</b></span><button class="btn accent" id="bitNew">Neue Zielzahl</button></div>
+    <div class="fb" id="bitFb"></div>
+  </div>
+
+  <h3>Binäre Addition</h3>
+  <p>Addiert wird wie im Dezimalsystem stellenweise von rechts nach links – nur dass es schon bei 1 + 1 einen Übertrag gibt.</p>
+  <div class="grid2">
+    <table class="data mono">
+      <tr><th>Rechnung</th><th>Ergebnis</th><th>Übertrag</th></tr>
+      <tr><td>0 + 0</td><td>0</td><td>0</td></tr>
+      <tr><td>0 + 1</td><td>1</td><td>0</td></tr>
+      <tr><td>1 + 1</td><td>0</td><td>1</td></tr>
+      <tr><td>1 + 1 + 1</td><td>1</td><td>1</td></tr>
+    </table>
+    <div class="out" style="white-space:pre;line-height:1.5">  0101 1010   (90)
++ 0011 0111   (55)
+  ¹¹¹¹ ¹¹    ← Überträge
+───────────
+  1001 0001   (145)</div>
+  </div>
+  <div class="box warn"><strong>&gt; WARNUNG: Überlauf</strong>Passt das Ergebnis nicht mehr in die vorhandenen Bits (z. B. 200 + 100 bei 8 Bit), entsteht ein <b>Überlauf (Overflow)</b>. Das höchste Übertragsbit geht verloren – eine klassische Fehlerquelle in Programmen.</div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="perf,fAdd,sMax">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ 4 UMRECHNEN DEZ ============ -->
+<section class="page" data-title="Umrechnen mit dem Dezimalsystem" data-sub="Stellenwerte addieren und das Divisionsrestverfahren" data-group="Grundlagen">
+  <h2>Umrechnen: Dezimal ⇄ andere Systeme</h2>
+
+  <h3>1. Von einem beliebigen System ins Dezimalsystem</h3>
+  <p>Multipliziere jede Ziffer mit ihrem Stellenwert und addiere alles (siehe Kapitel 2).</p>
+  <div class="box merke"><strong>Beispiele</strong>
+    <span class="mono">1101 0110₂ = 128 + 64 + 16 + 4 + 2 = 214</span><br>
+    <span class="mono">326₈ = 3·64 + 2·8 + 6·1 = 192 + 16 + 6 = 214</span><br>
+    <span class="mono">D6₁₆ = 13·16 + 6·1 = 208 + 6 = 214</span>
+  </div>
+
+  <h3>2. Vom Dezimalsystem in ein anderes System: Divisionsrestverfahren</h3>
+  <ol>
+    <li>Teile die Dezimalzahl ganzzahlig durch die Zielbasis und notiere den <b>Rest</b>.</li>
+    <li>Teile das Ergebnis erneut – so lange, bis das Ergebnis <b>0</b> ist.</li>
+    <li>Lies die Reste <b>von unten nach oben</b>: Das ist die gesuchte Zahl.</li>
+  </ol>
+
+  <div class="card" id="stepper">
+    <div class="card-title">Ausprobieren: Divisionsrestverfahren Schritt für Schritt</div>
+    <div class="row">
+      <label for="stIn">Dezimalzahl</label>
+      <input type="number" id="stIn" value="214" min="1" max="1000000" style="width:9rem">
+      <label for="stBase">Zielsystem</label>
+      <select id="stBase"><option value="2">binär (2)</option><option value="8">oktal (8)</option><option value="16">hexadezimal (16)</option></select>
+    </div>
+    <div class="row">
+      <button class="btn" id="stNext">Nächster Schritt</button>
+      <button class="btn secondary" id="stAll">Alle Schritte</button>
+      <button class="btn secondary" id="stReset">Zurücksetzen</button>
+    </div>
+    <div class="scroll-x">
+    <table class="data steps" id="stTable"><thead><tr><th>Rechnung</th><th>Ergebnis</th><th>Rest</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="fb" id="stFb"></div>
+  </div>
+
+  <h3>Alternative für binär: Subtraktionsmethode</h3>
+  <p>Ziehe immer die größte Zweierpotenz ab, die noch in die Zahl passt, und setze dort eine 1:</p>
+  <div class="box merke mono">214 − 128 = 86 → 86 − 64 = 22 → 22 − 16 = 6 → 6 − 4 = 2 → 2 − 2 = 0<br>
+  Einsen bei 128, 64, 16, 4, 2 → <b>1101 0110₂</b></div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="seqDiv,nBin,tfConv">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ 5 OKTAL ============ -->
+<section class="page" data-title="Oktalsystem" data-sub="3-Bit-Gruppen und Linux-Dateirechte mit chmod" data-group="Grundlagen">
+  <h2>Das Oktalsystem</h2>
+  <p class="lead">Das Oktalsystem hat die Basis <b>8</b> und die Ziffern <b>0 bis 7</b>. Weil 8 = 2³ ist, entspricht <b>jede Oktalziffer genau 3 Bit</b>.</p>
+
+  <h3>Binär ⇄ Oktal durch Gruppieren</h3>
+  <ul>
+    <li><b>Binär → Oktal:</b> Teile die Binärzahl <b>von rechts</b> in 3er-Gruppen (links ggf. mit Nullen auffüllen) und ersetze jede Gruppe durch ihre Oktalziffer.</li>
+    <li><b>Oktal → Binär:</b> Ersetze jede Oktalziffer durch ihre 3-Bit-Darstellung.</li>
+  </ul>
+  <table class="data mono">
+    <tr><th>Oktal</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+    <tr><th>Binär</th><td>000</td><td>001</td><td>010</td><td>011</td><td>100</td><td>101</td><td>110</td><td>111</td></tr>
+  </table>
+
+  <div class="card grouper" data-g="3">
+    <div class="card-title">Ausprobieren: Binärzahl in 3er-Gruppen zerlegen</div>
+    <div class="row"><label>Binärzahl</label><input type="text" class="mono grpIn" value="11010110" size="24"></div>
+    <div class="groups"></div>
+    <div class="fb grpFb"></div>
+  </div>
+
+  <h3>Praxis: Dateirechte unter Linux</h3>
+  <p>Auf den Linux-Servern der Change-IT GmbH hat jede Datei Rechte für drei Benutzerklassen: <b>Besitzer</b> (user), <b>Gruppe</b> (group) und <b>Andere</b> (others). Jede Klasse hat drei Rechte – also genau 3 Bit, also genau <b>eine Oktalziffer</b>:</p>
+  <table class="data">
+    <tr><th>Recht</th><th>Zeichen</th><th>Bit</th><th>Wert</th></tr>
+    <tr><td>lesen (read)</td><td class="mono">r</td><td class="mono">100</td><td>4</td></tr>
+    <tr><td>schreiben (write)</td><td class="mono">w</td><td class="mono">010</td><td>2</td></tr>
+    <tr><td>ausführen (execute)</td><td class="mono">x</td><td class="mono">001</td><td>1</td></tr>
+  </table>
+  <div class="box merke"><strong>Beispiel</strong><code>chmod 750 deploy.sh</code> → Besitzer 7 = 4+2+1 = <span class="mono">rwx</span>, Gruppe 5 = 4+1 = <span class="mono">r-x</span>, Andere 0 = <span class="mono">---</span> → <span class="mono">rwxr-x---</span></div>
+
+  <div class="card" id="chmodCard">
+    <div class="card-title">Ausprobieren: chmod-Rechner</div>
+    <table class="data chmod">
+      <tr><th></th><th>lesen (4)</th><th>schreiben (2)</th><th>ausführen (1)</th><th>Oktal</th></tr>
+      <tr><th class="l">Besitzer</th><td><input type="checkbox" data-c="0" data-v="4" checked></td><td><input type="checkbox" data-c="0" data-v="2" checked></td><td><input type="checkbox" data-c="0" data-v="1" checked></td><td class="mono" id="cm0">7</td></tr>
+      <tr><th class="l">Gruppe</th><td><input type="checkbox" data-c="1" data-v="4" checked></td><td><input type="checkbox" data-c="1" data-v="2"></td><td><input type="checkbox" data-c="1" data-v="1" checked></td><td class="mono" id="cm1">5</td></tr>
+      <tr><th class="l">Andere</th><td><input type="checkbox" data-c="2" data-v="4"></td><td><input type="checkbox" data-c="2" data-v="2"></td><td><input type="checkbox" data-c="2" data-v="1"></td><td class="mono" id="cm2">0</td></tr>
+    </table>
+    <div class="out" id="chmodOut"></div>
+  </div>
+
+  <div class="card exercise" id="chmodEx">
+    <div class="card-title">Übung: Welchen Oktalwert brauchst du?</div>
+    <p class="task" id="chmodTask"></p>
+    <div class="row"><label for="chmodAns">chmod</label><input type="text" id="chmodAns" class="mono" size="6" maxlength="4"><button class="btn" id="chmodCheck">Prüfen</button><button class="btn secondary" id="chmodNew">Neue Aufgabe</button></div>
+    <div class="fb" id="chmodFb"></div>
+  </div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="mOct,clozeChmod,nOkt">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ 6 HEX ============ -->
+<section class="page" data-title="Hexadezimalsystem" data-sub="4-Bit-Gruppen, Farbcodes, MAC- und Speicheradressen" data-group="Grundlagen">
+  <h2>Das Hexadezimalsystem</h2>
+  <p class="lead">Das Hexadezimalsystem hat die Basis <b>16</b>. Da es nur zehn „normale“ Ziffern gibt, werden die Werte 10 bis 15 mit den Buchstaben <b>A bis F</b> geschrieben. Weil 16 = 2⁴ ist, entspricht <b>jede Hexziffer genau 4 Bit (einem Nibble)</b> – ein Byte sind also genau zwei Hexziffern.</p>
+
+  <div class="scroll-x"><table class="data mono" id="tab16"></table></div>
+
+  <div class="box tip"><strong>Warum Hex so beliebt ist</strong>Ein 32-Bit-Wert wie <span class="mono">1111 1110 1101 1100 1011 1010 1001 1000₂</span> ist für Menschen kaum lesbar. In Hex ist es einfach <span class="mono">FEDCBA98₁₆</span> – kurz, und trotzdem sofort in Bits zurückübersetzbar.</div>
+
+  <h3>Binär ⇄ Hex durch Gruppieren</h3>
+  <p>Genau wie beim Oktalsystem – nur mit <b>4er-Gruppen</b>.</p>
+  <div class="card grouper" data-g="4">
+    <div class="card-title">Ausprobieren: Binärzahl in 4er-Gruppen (Nibbles) zerlegen</div>
+    <div class="row"><label>Binärzahl</label><input type="text" class="mono grpIn" value="1111111011011100" size="24"></div>
+    <div class="groups"></div>
+    <div class="fb grpFb"></div>
+  </div>
+
+  <h3>Hex in der Praxis</h3>
+  <div class="scroll-x">
+  <table class="data">
+    <tr><th class="l">Anwendung</th><th class="l">Beispiel</th><th class="l">Bedeutung</th></tr>
+    <tr><td class="l">Farben (HTML/CSS)</td><td class="mono l">#1E6FB8</td><td class="l">je 1 Byte Rot, Grün, Blau (0–255)</td></tr>
+    <tr><td class="l">MAC-Adresse</td><td class="mono l">00:1A:2B:3C:4D:5E</td><td class="l">6 Byte = 48 Bit Hardware-Adresse</td></tr>
+    <tr><td class="l">IPv6-Adresse</td><td class="mono l">2001:db8::1</td><td class="l">128 Bit in 8 Blöcken à 16 Bit</td></tr>
+    <tr><td class="l">Speicheradressen</td><td class="mono l">0x7FFE3A10</td><td class="l">Adresse im Debugger / Hexdump</td></tr>
+    <tr><td class="l">Unicode</td><td class="mono l">U+00E4</td><td class="l">Codepunkt des Zeichens „ä“</td></tr>
+  </table>
+  </div>
+
+  <div class="card" id="mixer">
+    <div class="card-title">Ausprobieren: RGB-Farbmischer</div>
+    <div class="mixer">
+      <div>
+        <div class="ch"><label for="mxR" style="color:#ff5f56">Rot</label><input type="range" id="mxR" min="0" max="255" value="30"><output id="oR"></output></div>
+        <div class="ch"><label for="mxG" style="color:#39ff6a">Grün</label><input type="range" id="mxG" min="0" max="255" value="111"><output id="oG"></output></div>
+        <div class="ch"><label for="mxB" style="color:#4fc3f7">Blau</label><input type="range" id="mxB" min="0" max="255" value="184"><output id="oB"></output></div>
+        <div class="row"><label for="mxHex">Hex-Code</label><input type="text" id="mxHex" class="mono" size="9" maxlength="7"></div>
+      </div>
+      <div class="swatch" id="swatch"><span id="swatchTxt"></span></div>
+    </div>
+  </div>
+
+  <div class="card exercise" id="colorEx">
+    <div class="card-title">Übung: Farbanteil bestimmen</div>
+    <p class="task" id="colorTask"></p>
+    <div class="row"><label for="colorAns">Dezimalwert</label><input type="text" id="colorAns" class="mono" size="6"><button class="btn" id="colorCheck">Prüfen</button><button class="btn secondary" id="colorNew">Neue Aufgabe</button></div>
+    <div class="fb" id="colorFb"></div>
+  </div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="matchNibble,mUse,clozeByte">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ 7 RECHNER ============ -->
+<section class="page" data-title="Umrechnungswege &amp; Rechner" data-sub="Welcher Weg wohin – plus Universal-Umrechner" data-group="Grundlagen">
+  <h2>Umrechnungswege im Überblick</h2>
+  <div class="scroll-x">
+  <table class="data">
+    <tr><th>von \ nach</th><th>Dezimal</th><th>Binär</th><th>Oktal</th><th>Hex</th></tr>
+    <tr><th>Dezimal</th><td>–</td><td>Divisionsrest (÷2)<br>oder Subtraktion</td><td>Divisionsrest (÷8)</td><td>Divisionsrest (÷16)</td></tr>
+    <tr><th>Binär</th><td>Stellenwerte addieren</td><td>–</td><td>3er-Gruppen</td><td>4er-Gruppen</td></tr>
+    <tr><th>Oktal</th><td>Stellenwerte (8ⁿ) addieren</td><td>jede Ziffer → 3 Bit</td><td>–</td><td>über Binär: 3 Bit → 4er-Gruppen</td></tr>
+    <tr><th>Hex</th><td>Stellenwerte (16ⁿ) addieren</td><td>jede Ziffer → 4 Bit</td><td>über Binär: 4 Bit → 3er-Gruppen</td><td>–</td></tr>
+  </table>
+  </div>
+  <div class="box tip"><strong>&gt; Merksatz</strong>Zwischen Binär, Oktal und Hex <b>nie über Dezimal</b> rechnen – Gruppieren ist schneller und fehlerärmer!</div>
+
+  <div class="card" id="calc">
+    <div class="card-title">Universal-Umrechner</div>
+    <p>Tippe in ein beliebiges Feld – die anderen werden sofort umgerechnet. Präfixe wie <code>0x</code>, <code>0b</code> und Leerzeichen sind erlaubt.</p>
+    <div class="calc">
+      <div><label for="c2">Binär (Basis 2)</label><input type="text" id="c2" data-b="2" class="mono"></div>
+      <div><label for="c8">Oktal (Basis 8)</label><input type="text" id="c8" data-b="8" class="mono"></div>
+      <div><label for="c10">Dezimal (Basis 10)</label><input type="text" id="c10" data-b="10" class="mono" value="2026"></div>
+      <div><label for="c16">Hexadezimal (Basis 16)</label><input type="text" id="c16" data-b="16" class="mono"></div>
+    </div>
+    <div class="fb" id="calcFb"></div>
+  </div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="seqNums,matchUses,seqHex,mVal">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ 8 TRAINING ============ -->
+<section class="page" data-title="Training: Umrechnen" data-sub="Zufallsaufgaben mit Feedback und Lösungsweg" data-group="Training">
+  <h2>Training: Umrechnen</h2>
+  <p>Wähle die Aufgabentypen und die Schwierigkeit. Die Aufgaben werden zufällig erzeugt. Zu jeder Aufgabe bekommst du Feedback und den Lösungsweg. <i>Präfixe (0x, 0b) und Leerzeichen sind in der Antwort erlaubt, führende Nullen auch.</i></p>
+  <div class="card">
+    <div class="card-title">Einstellungen</div>
+    <div class="chips" id="trTypes"></div>
+    <div class="row" style="margin-top:.6rem">
+      <label for="trBits">Zahlengröße</label>
+      <select id="trBits"><option value="4">bis 4 Bit (0–15)</option><option value="8" selected>bis 8 Bit (0–255)</option><option value="12">bis 12 Bit (0–4095)</option><option value="16">bis 16 Bit (0–65535)</option></select>
+    </div>
+  </div>
+  <div class="card exercise">
+    <div class="card-title">Aufgabe</div>
+    <div class="task" id="trTask"></div>
+    <div class="row"><input type="text" id="trAns" class="mono" size="22" autocomplete="off"><button class="btn" id="trCheck">Prüfen</button><button class="btn secondary" id="trNext">Nächste Aufgabe</button></div>
+    <div class="fb" id="trFb"></div>
+    <div class="stats" style="margin-top:.8rem"><span>Richtig: <b id="trOk">0</b></span><span>Bearbeitet: <b id="trTotal">0</b></span><span>Aktuelle Serie: <b id="trStreak">0</b></span><span>Beste Serie: <b id="trBest">0</b></span></div>
+  </div>
+</section>
+
+<!-- ============ 9 ZUORDNUNG ============ -->
+<section class="page" data-title="Training: Zuordnen" data-sub="Paare mit gleichem Wert finden" data-group="Training">
+  <h2>Training: Zuordnen</h2>
+  <p>Klicke links eine Zahl an und dann rechts die Zahl mit <b>demselben Wert</b>. Richtige Paare werden grün.</p>
+  <div class="card exercise">
+    <div class="card-title">Paare finden</div>
+    <div class="row">
+      <label for="mMode">Modus</label>
+      <select id="mMode">
+        <option value="2-16">Binär ⇄ Hexadezimal</option>
+        <option value="2-10">Binär ⇄ Dezimal</option>
+        <option value="16-10">Hexadezimal ⇄ Dezimal</option>
+        <option value="8-2">Oktal ⇄ Binär</option>
+      </select>
+      <button class="btn accent" id="mNew">Neue Runde</button>
+    </div>
+    <div class="match"><div class="col" id="mLeft"></div><div class="col" id="mRight"></div></div>
+    <div class="fb" id="mFb"></div>
+  </div>
+</section>
+
+<!-- ============ AUFGABENMIX ============ -->
+<section class="page" data-title="Training: Aufgabenmix" data-group="Training" data-sub="Neun Aufgabenformate gemischt – die Generalprobe für den Test">
+  <h2>Training: Aufgabenmix</h2>
+  <p>Hier übst du mit genau den Aufgabenformaten, die auch im Abschlusstest vorkommen. Wähle aus, welche Formate du trainieren möchtest – jede Aufgabe wird zufällig erzeugt.</p>
+  <div class="card">
+    <div class="card-title">Aufgabenformate</div>
+    <div class="chips" id="mixTypes"></div>
+  </div>
+  <div class="card exercise" id="mixCard">
+    <div class="card-title">Aufgabe</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Nächste Aufgabe</button></div>
+    <div class="stats" style="margin-top:.8rem"><span>Richtig: <b id="mixOk">0</b></span><span>Bearbeitet: <b id="mixTotal">0</b></span></div>
+  </div>
+  <div class="box merke"><strong>&gt; man aufgabenformate</strong>
+    <b>Wahr/Falsch</b> · <b>Single Choice</b> · <b>Multiple Choice</b> (mehrere richtige Antworten) · <b>Zahleneingabe</b> · <b>Eingabe</b> in Binär/Oktal/Hex · <b>Zuordnung</b> · <b>Reihenfolge</b> · <b>Bitschalter</b> · <b>Lückentext</b>
+  </div>
+</section>
+
+<!-- ============ 10 TEST ============ -->
+<section class="page" data-title="Abschlusstest" data-sub="16 Aufgaben in 9 Formaten · bestanden ab 60 % · Ergebnis geht an Moodle" data-group="Abschluss">
+  <h2>Abschlusstest</h2>
+  <div class="box warn"><strong>&gt; ./abschlusstest --help</strong>16 Aufgaben in 9 Formaten (Wahr/Falsch, Single und Multiple Choice, Zahleneingabe, Eingabe, Zuordnung, Reihenfolge, Bitschalter, Lückentext), je 1 Punkt. Multiple-Choice-, Zuordnungs-, Reihenfolge- und Lückentextaufgaben zählen nur, wenn sie vollständig richtig sind. Bestanden ab 60 %. Am Ende folgt eine freiwillige, unbewertete Selbsteinschätzung. Dein bestes Ergebnis wird an Moodle übermittelt.</div>
+  <div id="bestInfo" class="box merke" style="display:none"></div>
+  <form id="testForm" autocomplete="off" onsubmit="return false"></form>
+  <div class="fb" id="testWarn"></div>
+  <div id="testResult"></div>
+  <div class="row"><button class="btn accent" id="testSubmit">Test abgeben</button><button class="btn secondary" id="testRetry" style="display:none">Neuer Versuch</button></div>
+</section>
+
+    <div class="pager">
+      <button class="btn secondary" id="prevBtn">← Zurück</button>
+      <button class="btn" id="nextBtn">Weiter →</button>
+    </div>
+  </main>
+</div>
+<script src="js/scorm.js"></script>
+<script src="js/util.js"></script>
+<script src="js/content.js"></script>
+<script src="js/core.js"></script>
+</body>
+</html>
