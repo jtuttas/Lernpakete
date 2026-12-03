@@ -34,5 +34,38 @@
     ],
     "zip": "pakete/zahlensysteme/Zahlensysteme_SCORM.zip",
     "stand": "2026-12-03"
+  },
+  {
+    "slug": "quadratische-ergaenzung",
+    "titel": "Quadratische Ergänzung",
+    "beschreibung": "Von der Normalform zur Scheitelpunktform: binomische Formeln, Flächenmodell, Schritt-für-Schritt-Rechner (auch a ≠ 1), Parabel-Plotter, Extremwerte und quadratische Gleichungen – mit Hilfegrafiken und Abschlusstest in neun Aufgabenformaten.",
+    "zielgruppe": "FIAE, FISI, FIDP",
+    "lernfeld": "Mathematische Grundlagen",
+    "kapitel": [
+      "Start & Lernziele",
+      "Binomische Formeln",
+      "Die Idee: Quadrat ergänzen",
+      "Scheitelpunktform (a = 1)",
+      "Mit Faktor a ≠ 1",
+      "Anwenden: Extremwerte & Gleichungen",
+      "Training: Aufgabenmix",
+      "Abschlusstest"
+    ],
+    "kapitel_anzahl": 8,
+    "test_aufgaben": 16,
+    "bestehen_pct": 60,
+    "formate": [
+      "Lückentext",
+      "Eingabe",
+      "Zuordnung",
+      "Multiple Choice",
+      "Zahleneingabe",
+      "Handlung/Simulation",
+      "Reihenfolge",
+      "Single Choice",
+      "Wahr/Falsch"
+    ],
+    "zip": "pakete/quadratische-ergaenzung/Quadratische_Ergaenzung_SCORM.zip",
+    "stand": "2026-12-03"
   }
 ]

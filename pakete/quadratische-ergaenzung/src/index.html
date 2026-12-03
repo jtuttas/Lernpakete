@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratische Ergänzung</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="rain" aria-hidden="true">ﾊﾐ x² ｦｱ 0110 ﾝ (x+3)² ｷｺ 0101 ﾘ −9 ｿ 0011 ﾅ b/2 ﾆ 0100 ﾔ (b/2)² ﾑ アサ 0010 ﾎ S(−3|−4) ｴｵ 0111 ﾊ ax²+bx+c ｷ 0110 ﾝ ± ｱ 0101 ﾘ √</div>
+    <div class="bar">
+      <button class="menu-btn" id="menuBtn" aria-label="Inhaltsverzeichnis">☰</button>
+      <span class="logo">x²</span>
+      <h1><span class="prompt">root@mmbbs:~$</span> ./quadratische-ergaenzung <span id="hdrPage">--kapitel=1</span><span class="cursor" aria-hidden="true"></span></h1>
+      <span class="lms-state" id="lmsState"></span>
+      <div class="progress" title="Fortschritt"><span id="progressBar"></span></div>
+    </div>
+  </header>
+
+  <nav class="toc" id="toc" aria-label="Inhalt"><ol id="tocList"></ol></nav>
+
+  <main id="main">
+<noscript><div class="box warn"><strong>JavaScript benötigt</strong>Bitte aktiviere JavaScript, damit die Übungen funktionieren.</div></noscript>
+
+<!-- ============ START ============ -->
+<section class="page" data-title="Start &amp; Lernziele" data-group="Einstieg">
+  <h2 class="hidden">Quadratische Ergänzung – Start</h2>
+  <div class="hero">
+    <div class="rain" aria-hidden="true">ﾊﾐ x² + 6x + 5 ｦｱ 0110 ﾝ (x + 3)² − 4 ｷｺ 0101 ﾘ S(−3 | −4) ｿ 0011 ﾅ (b/2)² ﾆ 0100 ﾔ 1110 ﾑ アサ ±√ ﾎ 1011 ｴｵ 0111</div>
+    <div class="prompt">&gt; root@mmbbs:~$ ./start --modul=quadratische-ergaenzung --form=scheitelpunkt<span class="cursor" aria-hidden="true"></span></div>
+    <div class="stage">
+      <canvas id="rainCanvas" aria-hidden="true"></canvas>
+      <div class="title"><span class="t1">QUADRATISCHE ERGÄNZUNG</span><span class="t2">x² + bx + c ▸ (x + d)² + e <span class="o">m</span></span></div>
+    </div>
+    <div class="sub">
+      <div class="l1">Wie du aus der Normalform einer Parabel ihre Scheitelpunktform machst – und damit Hochpunkte, Tiefpunkte und Lösungen findest.</div>
+      <div class="l2">// Ein Quadrat ist unvollständig? Dann ergänzen wir es eben – und ziehen es sofort wieder ab. Nimm die rote Pille – wir zeigen dir den Rest.</div>
+    </div>
+  </div>
+
+  <div class="cmd">&gt; trace --der-rote-faden</div>
+  <div class="flow">
+    <span class="st">Binomische Formeln</span><span class="ar">&#9656;</span>
+    <span class="st">Quadrat ergänzen</span><span class="ar">&#9656;</span>
+    <span class="st">Scheitelpunktform</span><span class="ar">&#9656;</span>
+    <span class="st">Anwenden</span><span class="ar">&#9656;</span>
+    <span class="st">Kurz-Checks &amp; Training</span><span class="ar">&#9656;</span>
+    <span class="st">Abschlusstest</span>
+  </div>
+
+  <div class="box scenario">
+    <strong>&gt; cat ./ausgangssituation.txt</strong>
+    Die <b>Change-IT GmbH</b> entwickelt das Browserspiel <b>„Change-IT Kicker“</b>. Du arbeitest im Team an der Physik-Engine. Ein geschossener Ball fliegt auf einer Parabelbahn, zum Beispiel
+    <code>h(x) = −x² + 6x + 2</code> (x: Weite, h: Höhe in Metern).<br><br>
+    Die Kamera soll beim höchsten Punkt der Flugbahn heranzoomen, und die Kollisionsabfrage braucht den Aufprallpunkt. Aus der Normalform kannst du beides nicht direkt ablesen.
+    Mit der <b>quadratischen Ergänzung</b> formst du den Term so um, dass Hochpunkt und Nullstellen sofort sichtbar werden.
+  </div>
+
+  <div class="cmd">&gt; cat ./lernziele.md</div>
+  <p class="comment">Nach Bearbeitung dieses Moduls kannst du …</p>
+  <ul class="goals">
+    <li>die binomischen Formeln anwenden und am Flächenmodell begründen,</li>
+    <li>die Idee der quadratischen Ergänzung geometrisch erklären,</li>
+    <li>die Normalform f(x) = ax² + bx + c in die Scheitelpunktform f(x) = a(x − x<sub>S</sub>)² + y<sub>S</sub> umformen – auch für a ≠ 1,</li>
+    <li>den Scheitelpunkt ablesen und damit Hoch- und Tiefpunkte in Anwendungen bestimmen,</li>
+    <li>quadratische Gleichungen durch quadratische Ergänzung lösen und die Anzahl der Lösungen begründen.</li>
+  </ul>
+
+  <div class="cmd">&gt; ls ./modul</div>
+  <div class="tiles">
+    <div class="tile"><div class="n">1</div><div class="h">Info &amp; Ausprobieren</div><div class="s">[ Kapitel 2–6 ]</div></div>
+    <div class="tile"><div class="n">2</div><div class="h">Training mit Feedback</div><div class="s">[ Kurz-Checks + Kapitel 7 · unbewertet ]</div></div>
+    <div class="tile"><div class="n">3</div><div class="h">Abschlusstest</div><div class="s">[ Kapitel 8 · geht an Moodle ]</div></div>
+  </div>
+  <div class="box warn"><strong>&gt; ./abschlusstest --info</strong>Der Abschlusstest wird an Moodle übermittelt. Bestanden hast du ab <b>60 %</b>. Du kannst ihn wiederholen; gewertet wird dein bestes Ergebnis. Die Zahlen werden bei jedem Versuch neu erzeugt.</div>
+</section>
+
+<!-- ============ 2 BINOMISCHE FORMELN ============ -->
+<section class="page" data-title="Binomische Formeln" data-group="Grundlagen" data-sub="Das Werkzeug hinter der quadratischen Ergänzung">
+  <h2>Binomische Formeln</h2>
+  <p class="lead">Die quadratische Ergänzung ist eine binomische Formel, die man rückwärts anwendet. Deshalb lohnt sich ein kurzer Blick zurück.</p>
+
+  <div class="scroll-x">
+  <table class="data">
+    <tr><th>Formel</th><th class="l">Term</th><th class="l">Beispiel</th></tr>
+    <tr><td>1. binomische Formel</td><td class="l mono">(a + b)² = a² + 2ab + b²</td><td class="l mono">(x + 3)² = x² + 6x + 9</td></tr>
+    <tr><td>2. binomische Formel</td><td class="l mono">(a − b)² = a² − 2ab + b²</td><td class="l mono">(x − 5)² = x² − 10x + 25</td></tr>
+    <tr><td>3. binomische Formel</td><td class="l mono">(a + b)(a − b) = a² − b²</td><td class="l mono">(x + 4)(x − 4) = x² − 16</td></tr>
+  </table>
+  </div>
+
+  <div class="box merke"><strong>&gt; Merksatz</strong>Bei (x + d)² ist das <b>Mittelglied</b> immer 2·d·x. Umgekehrt gilt: Steht vor x die Zahl b, dann ist d = b/2.</div>
+  <div class="box warn"><strong>&gt; WARNUNG: Klassischer Fehler</strong><code>(x + 3)² ≠ x² + 9</code>. Das Mittelglied <code>6x</code> fehlt. Das Flächenmodell unten zeigt, warum.</div>
+
+  <div class="card" id="flaeche">
+    <div class="card-title">Ausprobieren: Flächenmodell (a + b)²</div>
+    <p>Ein Quadrat mit der Seitenlänge a + b besteht aus <b>vier</b> Teilflächen: a², zweimal a·b und b².</p>
+    <div class="row"><label for="faA">a</label><input type="range" id="faA" min="1" max="8" value="5"><label for="faB">b</label><input type="range" id="faB" min="1" max="6" value="3"></div>
+    <div id="faFig"></div>
+    <div class="out" id="faOut"></div>
+  </div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="tfBinom,clozeBinom">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ 3 IDEE ============ -->
+<section class="page" data-title="Die Idee: Quadrat ergänzen" data-group="Grundlagen" data-sub="Ein fehlendes Eckstück – addieren und wieder abziehen">
+  <h2>Die Idee: Quadrat ergänzen</h2>
+  <p class="lead">Ein Term wie <code>x² + 6x</code> ist „fast“ ein Quadrat. Es fehlt nur ein Stück.</p>
+
+  <p>Schreib <code>6x</code> als <code>2·3·x</code>. Geometrisch sind das ein Quadrat x² und zwei Rechtecke mit den Seiten x und 3. Damit daraus ein vollständiges Quadrat mit der Seite <code>x + 3</code> wird, fehlt die Ecke <code>3² = 9</code>.</p>
+
+  <div class="box merke"><strong>&gt; Merksatz: Nullergänzung</strong>Wir <b>addieren</b> die fehlende Ecke <code>(b/2)²</code> und <b>ziehen sie sofort wieder ab</b>. So ändert sich der Wert des Terms nicht (+9 − 9 = 0):<br>
+  <code>x² + 6x = x² + 6x + 9 − 9 = (x + 3)² − 9</code></div>
+
+  <div class="card" id="puzzle">
+    <div class="card-title">Ausprobieren: Ergänzungs-Puzzle</div>
+    <div class="row"><label for="pzB">Koeffizient b in x² + bx</label><input type="range" id="pzB" min="2" max="12" step="2" value="6"><button class="btn accent" id="pzFill">Ecke ergänzen</button></div>
+    <div id="pzFig"></div>
+    <div class="out" id="pzOut"></div>
+  </div>
+
+  <div class="box tip"><strong>&gt; Profi-Tipp</strong>Die Zahl, die du ergänzt, findest du immer gleich: <b>b halbieren, dann quadrieren</b>. Bei <code>x² − 10x</code> also (−5)² = 25.</div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="sErgaenz,clozeIdee,matchBegriffe">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ 4 SCHEITELPUNKTFORM a = 1 ============ -->
+<section class="page" data-title="Scheitelpunktform (a = 1)" data-group="Grundlagen" data-sub="Von x² + bx + c zu (x + d)² + e in vier Schritten">
+  <h2>Scheitelpunktform (a = 1)</h2>
+  <div class="scroll-x">
+  <table class="data">
+    <tr><th>Form</th><th class="l">allgemein</th><th class="l">Was man ablesen kann</th></tr>
+    <tr><td>Normalform</td><td class="l mono">f(x) = x² + bx + c</td><td class="l">Schnittpunkt mit der y-Achse (0 | c)</td></tr>
+    <tr><td>Scheitelpunktform</td><td class="l mono">f(x) = (x − x<sub>S</sub>)² + y<sub>S</sub></td><td class="l">Scheitelpunkt S(x<sub>S</sub> | y<sub>S</sub>)</td></tr>
+  </table>
+  </div>
+
+  <h3>Das Verfahren am Beispiel f(x) = x² + 6x + 5</h3>
+  <ol>
+    <li><b>Ergänzen:</b> Hälfte von 6 ist 3, quadriert 9 → <code>x² + 6x + 9 − 9 + 5</code></li>
+    <li><b>Binomische Formel:</b> <code>(x + 3)² − 9 + 5</code></li>
+    <li><b>Zusammenfassen:</b> <code>(x + 3)² − 4</code></li>
+    <li><b>Ablesen:</b> <code>(x + 3)² = (x − (−3))²</code> → <b>S(−3 | −4)</b></li>
+  </ol>
+  <div class="box warn"><strong>&gt; WARNUNG: Vorzeichenfalle</strong>In der Klammer steht x<sub>S</sub> mit <b>umgekehrtem</b> Vorzeichen: Aus <code>(x + 3)²</code> folgt x<sub>S</sub> = −3, aus <code>(x − 2)²</code> folgt x<sub>S</sub> = 2. Der Wert y<sub>S</sub> hinter der Klammer behält sein Vorzeichen.</div>
+
+  <div class="card stepper">
+    <div class="card-title">Ausprobieren: Schritt-für-Schritt-Rechner</div>
+    <p>Gib eigene Koeffizienten ein. In diesem Kapitel ist a = 1; der Rechner kann aber auch a ≠ 1 (siehe Kapitel 5).</p>
+    <div class="row">f(x) = <input type="number" class="sa" value="1" style="width:4.5rem" aria-label="a"> x² + <input type="number" class="sb" value="6" style="width:4.5rem" aria-label="b"> x + <input type="number" class="sc" value="5" style="width:4.5rem" aria-label="c"></div>
+    <div class="row"><button class="btn sNext">Nächster Schritt</button><button class="btn secondary sAll">Alle Schritte</button><button class="btn secondary sReset">Zurücksetzen</button></div>
+    <ol class="seq steps"></ol>
+    <div class="fb"></div>
+  </div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="nYs,seqSteps,matchForms,tfVertex">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ 5 a ≠ 1 ============ -->
+<section class="page" data-title="Mit Faktor a ≠ 1" data-group="Grundlagen" data-sub="Erst den Leitkoeffizienten ausklammern">
+  <h2>Mit Faktor a ≠ 1</h2>
+  <p class="lead">Steht vor x² eine Zahl a ≠ 1, wird sie zuerst <b>ausgeklammert</b>, aber nur aus den Gliedern mit x² und x. Danach läuft alles wie in Kapitel 4, nur innerhalb der Klammer.</p>
+
+  <h3>Beispiel f(x) = 2x² − 8x + 3</h3>
+  <ol>
+    <li><b>Ausklammern:</b> <code>2·(x² − 4x) + 3</code></li>
+    <li><b>Ergänzen in der Klammer:</b> (−4 / 2)² = 4 → <code>2·(x² − 4x + 4 − 4) + 3</code></li>
+    <li><b>Binomische Formel:</b> <code>2·((x − 2)² − 4) + 3</code></li>
+    <li><b>Klammer auflösen:</b> <code>2·(x − 2)² − 8 + 3</code></li>
+    <li><b>Zusammenfassen:</b> <code>2·(x − 2)² − 5</code> → <b>S(2 | −5)</b>, Tiefpunkt, weil a = 2 &gt; 0</li>
+  </ol>
+  <div class="box warn"><strong>&gt; WARNUNG: Ausgleichsterm mal a</strong>Der abgezogene Wert steht <b>in</b> der Klammer und wird beim Auflösen mit a multipliziert: Aus <code>2·(… − 4)</code> wird <b>−8</b>, nicht −4.</div>
+  <div class="box merke"><strong>&gt; Merksatz</strong>a &gt; 0: Parabel nach oben offen, S ist <b>Tiefpunkt</b>. a &lt; 0: nach unten offen, S ist <b>Hochpunkt</b>. |a| &gt; 1: gestreckt (schmaler), |a| &lt; 1: gestaucht (breiter).</div>
+
+  <div class="card stepper">
+    <div class="card-title">Ausprobieren: Schritt-für-Schritt-Rechner mit a ≠ 1</div>
+    <div class="row">f(x) = <input type="number" class="sa" value="2" style="width:4.5rem" aria-label="a"> x² + <input type="number" class="sb" value="-8" style="width:4.5rem" aria-label="b"> x + <input type="number" class="sc" value="3" style="width:4.5rem" aria-label="c"></div>
+    <div class="row"><button class="btn sNext">Nächster Schritt</button><button class="btn secondary sAll">Alle Schritte</button><button class="btn secondary sReset">Zurücksetzen</button></div>
+    <ol class="seq steps"></ol>
+    <div class="fb"></div>
+  </div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="nXs,fVertexForm,mForms">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ 6 ANWENDUNG ============ -->
+<section class="page" data-title="Anwenden: Extremwerte &amp; Gleichungen" data-group="Grundlagen" data-sub="Hochpunkt der Flugbahn und Aufprallpunkt im „Change-IT Kicker“">
+  <h2>Anwenden: Extremwerte &amp; Gleichungen</h2>
+
+  <h3>Hochpunkt der Flugbahn</h3>
+  <p>Zurück zur Physik-Engine: <code>h(x) = −x² + 6x + 2</code></p>
+  <div class="box merke mono">h(x) = −(x² − 6x) + 2 = −((x − 3)² − 9) + 2 = −(x − 3)² + 11</div>
+  <p>Der Scheitelpunkt ist <b>S(3 | 11)</b>. Weil a = −1 &lt; 0 ist, ist er ein Hochpunkt. Der Ball erreicht nach 3 m Weite seine maximale Höhe von 11 m, und dort zoomt die Kamera heran.</p>
+
+  <h3>Quadratische Gleichungen lösen</h3>
+  <p>Aus der Scheitelpunktform lassen sich Gleichungen ohne Formel lösen. Beispiel <code>x² + 6x + 5 = 0</code>:</p>
+  <div class="box merke mono">(x + 3)² − 4 = 0 → (x + 3)² = 4 → x + 3 = ±2 → x₁ = −1, x₂ = −5</div>
+  <div class="scroll-x">
+  <table class="data">
+    <tr><th>(x + d)² = r</th><th>Anzahl Lösungen</th><th class="l">Begründung</th></tr>
+    <tr><td>r &gt; 0</td><td>2</td><td class="l">x + d = +√r oder x + d = −√r</td></tr>
+    <tr><td>r = 0</td><td>1</td><td class="l">nur x + d = 0</td></tr>
+    <tr><td>r &lt; 0</td><td>0</td><td class="l">ein Quadrat ist nie negativ</td></tr>
+  </table>
+  </div>
+  <div class="box warn"><strong>&gt; WARNUNG: Das ± nicht vergessen</strong>Beim Wurzelziehen gibt es zwei Möglichkeiten: Aus (x + 3)² = 4 folgt x + 3 = 2 <b>oder</b> x + 3 = −2.</div>
+
+  <div class="card" id="plotter">
+    <div class="card-title">Ausprobieren: Parabel-Plotter</div>
+    <div class="row"><label for="plA">a</label><input type="range" id="plA" min="-3" max="3" step="0.5" value="-1">
+      <label for="plB">b</label><input type="range" id="plB" min="-10" max="10" step="1" value="6">
+      <label for="plC">c</label><input type="range" id="plC" min="-10" max="10" step="1" value="2"></div>
+    <div class="hint mono" id="plVals"></div>
+    <div id="plFig"></div>
+    <div class="out" id="plOut"></div>
+  </div>
+
+  <h3>Kurz-Check</h3>
+  <p class="comment">Zufällige Aufgaben in wechselnden Formaten – mit Feedback, ohne Bewertung.</p>
+  <div class="card exercise check" data-pools="nWurf,fLoesung,sAnzahl,perfShift,seqSolve">
+    <div class="card-title">Kurz-Check</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Neue Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ============ AUFGABENMIX ============ -->
+<section class="page" data-title="Training: Aufgabenmix" data-group="Training" data-sub="Neun Aufgabenformate gemischt – die Generalprobe für den Test">
+  <h2>Training: Aufgabenmix</h2>
+  <p>Hier übst du mit genau den Aufgabenformaten, die auch im Abschlusstest vorkommen. Wähle aus, welche Formate du trainieren möchtest. Jede Aufgabe wird zufällig erzeugt. Bei vielen Aufgaben hilft dir eine aufklappbare <b>Hilfegrafik</b>.</p>
+  <div class="card">
+    <div class="card-title">Aufgabenformate</div>
+    <div class="chips" id="mixTypes"></div>
+  </div>
+  <div class="card exercise" id="mixCard">
+    <div class="card-title">Aufgabe</div>
+    <div class="slot"></div>
+    <div class="row"><button class="btn chkBtn">Prüfen</button><button class="btn secondary nextBtn">Nächste Aufgabe</button></div>
+    <div class="stats" style="margin-top:.8rem"><span>Richtig: <b id="mixOk">0</b></span><span>Bearbeitet: <b id="mixTotal">0</b></span></div>
+  </div>
+  <div class="box merke"><strong>&gt; man eingabeformate</strong>Scheitelpunktform: <code>(x+3)^2-4</code> oder <code>2(x-1)^2+5</code> · Scheitelpunkt: <code>S(2|-5)</code> · Lösungen: <code>x1 = 2; x2 = -4</code> · Leerzeichen sind egal, ² darf statt ^2 stehen.</div>
+</section>
+
+<!-- ============ ABSCHLUSSTEST ============ -->
+<section class="page" data-title="Abschlusstest" data-group="Abschluss" data-sub="16 Aufgaben in 9 Formaten · bestanden ab 60 % · Ergebnis geht an Moodle">
+  <h2>Abschlusstest</h2>
+  <div class="box warn"><strong>&gt; ./abschlusstest --help</strong>16 Aufgaben in 9 Formaten (Wahr/Falsch, Single und Multiple Choice, Zahleneingabe, Termeingabe, Zuordnung, Reihenfolge, Parabel verschieben, Lückentext), je 1 Punkt. Multiple-Choice-, Zuordnungs-, Reihenfolge- und Lückentextaufgaben zählen nur, wenn sie vollständig richtig sind. Bestanden ab 60 %. Am Ende folgt eine freiwillige, unbewertete Selbsteinschätzung. Dein bestes Ergebnis wird an Moodle übermittelt.<br>Eingaben: <code>(x+3)^2-4</code>, <code>S(2|-5)</code>, <code>x1 = 2; x2 = -4</code>.</div>
+  <div id="bestInfo" class="box merke" style="display:none"></div>
+  <form id="testForm" autocomplete="off" onsubmit="return false"></form>
+  <div class="fb" id="testWarn"></div>
+  <div id="testResult"></div>
+  <div class="row"><button class="btn accent" id="testSubmit">Test abgeben</button><button class="btn secondary" id="testRetry" style="display:none">Neuer Versuch</button></div>
+</section>
+
+    <div class="pager">
+      <button class="btn secondary" id="prevBtn">← Zurück</button>
+      <button class="btn" id="nextBtn">Weiter →</button>
+    </div>
+  </main>
+</div>
+<script src="js/scorm.js"></script>
+<script src="js/util.js"></script>
+<script src="js/content.js"></script>
+<script src="js/core.js"></script>
+</body>
+</html>

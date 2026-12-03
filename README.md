@@ -7,9 +7,10 @@ Jedes Paket enthält Infoseiten mit interaktiven Werkzeugen, Kurz-Checks, einen 
 
 | Paket | Zielgruppe | Lernfeld | Kapitel | Testaufgaben | Download (RAW) | Beschreibung | Stand |
 |---|---|---|---|---|---|---|---|
+| **Quadratische Ergänzung** | FIAE, FISI, FIDP | Mathematische Grundlagen | 8 | 16 | [⬇ ZIP](https://raw.githubusercontent.com/jtuttas/Lernpakete/main/pakete/quadratische-ergaenzung/Quadratische_Ergaenzung_SCORM.zip) | [Details](pakete/quadratische-ergaenzung/README.md) | 2026-12-03 |
 | **Zahlensysteme: binär, oktal, hexadezimal** | FIAE, FISI, FIDP | Grundstufe (1. Ausbildungsjahr) | 11 | 16 | [⬇ ZIP](https://raw.githubusercontent.com/jtuttas/Lernpakete/main/pakete/zahlensysteme/Zahlensysteme_SCORM.zip) | [Details](pakete/zahlensysteme/README.md) | 2026-12-03 |
 
-Anzahl Pakete: **1**
+Anzahl Pakete: **2**
 
 ## In Moodle verwenden
 
