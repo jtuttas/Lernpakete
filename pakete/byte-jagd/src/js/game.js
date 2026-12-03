@@ -50,7 +50,28 @@
   /* ---------- Zustand ---------- */
   var cv = document.getElementById('game'), ctx = cv.getContext('2d');
   var DPR = Math.min(2, window.devicePixelRatio || 1);
-  cv.width = COLS * T * DPR; cv.height = ROWS * T * DPR; ctx.scale(DPR, DPR);
+  var VIEW = COLS * T;   // logische Zeichenfläche (504 × 504), wird auf die verfügbare Fläche skaliert
+  var stage = document.getElementById('stage');
+  function fit() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    var size = Math.max(200, Math.floor(Math.min(w, h)));
+    cv.style.width = size + 'px'; cv.style.height = size + 'px';
+    cv.width = Math.round(size * DPR); cv.height = Math.round(size * DPR);
+    var k = cv.width / VIEW; ctx.setTransform(k, 0, 0, k, 0, 0);
+  }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else window.addEventListener('resize', fit);
+  fit();
+  /* Reiter */
+  var tabGame = document.getElementById('tabGame'), tabInfo = document.getElementById('tabInfo');
+  function showTab(info) {
+    tabGame.setAttribute('aria-selected', String(!info)); tabInfo.setAttribute('aria-selected', String(info));
+    document.getElementById('paneGame').hidden = info; document.getElementById('paneInfo').hidden = !info;
+    if (info && phase === 'play') togglePause();
+    if (!info) { fit(); cv.focus(); }
+  }
+  tabGame.addEventListener('click', function () { showTab(false); });
+  tabInfo.addEventListener('click', function () { showTab(true); });
   var grid, bitsLeft, start, player, bugs, score, lives, level, mode, modeT, phase, phaseT, frightT, chain, want, msg, msgT, popups;
   var lms = SCORM.init();
   var saved = SCORM.loadState() || {};
@@ -97,6 +118,7 @@
     }
   }
   document.addEventListener('keydown', function (e) {
+    if (document.getElementById('paneGame').hidden) return;   // im Info-Reiter nicht steuern
     if (e.code in KEYS) {
       if (phase === 'play' || phase === 'ready') e.preventDefault();
       setWant(DIRS[KEYS[e.code]]);
@@ -281,7 +303,7 @@
   function hud() {
     $('hudScore').textContent = (score || 0).toLocaleString('de-DE');
     $('hudPct').textContent = pct(score || 0) + ' %';
-    $('hudLives').textContent = lives > 0 ? '●'.repeat(lives) + ' (' + lives + ')' : '–';
+    $('hudLives').textContent = lives > 0 ? '●'.repeat(lives) : '–'; $('hudLives').setAttribute('aria-label', (lives || 0) + ' Leben');
     $('hudLevel').textContent = level || 1;
     $('hudBest').textContent = best.toLocaleString('de-DE') + ' (' + pct(best) + ' %)';
     $('hudBits').textContent = bitsLeft === undefined ? '–' : bitsLeft;

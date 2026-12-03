@@ -1,6 +1,6 @@
 # Byte-Jagd (Labyrinth-Spiel)
 
-Labyrinth-Spiel im MMBbS-Design: Als Cursor-Bot Bits sammeln, Bugs ausweichen und mit Patches zurückschlagen. Die Punktzahl wird an Moodle gemeldet (4.500 Punkte = 100 %, bestanden ab 2.700 Punkten, bestes Spiel zählt).
+Labyrinth-Spiel im MMBbS-Design, Spielfeld füllt das ganze SCORM-Fenster (Regeln und Bewertung im zweiten Reiter): Als Cursor-Bot Bits sammeln, Bugs ausweichen und mit Patches zurückschlagen. Die Punktzahl wird an Moodle gemeldet (4.500 Punkte = 100 %, bestanden ab 2.700 Punkten, bestes Spiel zählt).
 
 - **Zielgruppe:** alle Klassen
 - **Lernfeld:** Spiel / Motivation
