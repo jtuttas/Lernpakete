@@ -15,6 +15,13 @@ $('#lmsState').textContent = lms ? '● mit Moodle verbunden' : '○ Offline-Mod
 
 /* ================= Navigation ================= */
 var pages = $$('.page');
+// Texte je Theme: <body data-theme="mmbbs"> = sachlich (Design System MMBbS), sonst Terminal-Look (Matrix)
+var MM = document.body.getAttribute('data-theme') === 'mmbbs';
+var UI = {
+  hdr: function (i) { return MM ? 'Kapitel ' + i + ' von ' + pages.length : '--kapitel=' + i; },
+  chap: function (i, g) { return MM ? 'Kapitel ' + i + ' · ' + g : '&gt; load --kapitel=' + i + ' // ' + g; },
+  best: MM ? 'Dein bisher bestes Ergebnis' : '&gt; cat ./bestes_ergebnis'
+};
 var cur = 0;
 (function buildToc() {
   var ol = $('#tocList'), lastGroup = '';
@@ -34,7 +41,7 @@ pages.forEach(function (p, i) {
   if (i === 0) return;
   var h2 = $('h2', p); if (h2) h2.classList.add('hidden');
   var d = document.createElement('div'); d.className = 'chap';
-  d.innerHTML = '<div class="circle">' + (i + 1) + '</div><div><div class="c1">&gt; load --kapitel=' + (i + 1) + ' // ' + p.getAttribute('data-group') + '</div>' +
+  d.innerHTML = '<div class="circle">' + (i + 1) + '</div><div><div class="c1">' + UI.chap(i + 1, p.getAttribute('data-group')) + '</div>' +
     '<div class="c2">' + p.getAttribute('data-title') + '</div><div class="c3">' + (p.getAttribute('data-sub') || '') + '</div></div>';
   p.insertBefore(d, p.firstChild);
 });
@@ -52,7 +59,7 @@ function go(i) {
   pages[cur].classList.remove('active');
   cur = i;
   pages[cur].classList.add('active');
-  $('#hdrPage').textContent = '--kapitel=' + (i + 1);
+  $('#hdrPage').innerHTML = UI.hdr(i + 1);
   if (state.v.indexOf(i) < 0) state.v.push(i);
   SCORM.set('cmi.core.lesson_location', String(i));
   save();
@@ -274,7 +281,7 @@ var test = { items: [], submitted: false, confirmUnanswered: false };
 var PASS = MODULE.passPct || 60;
 function showBest() {
   var el = $('#bestInfo');
-  if (state.b >= 0) { el.style.display = 'block'; el.innerHTML = '<strong>&gt; cat ./bestes_ergebnis</strong>' + state.b + ' % – ' + (state.b >= PASS ? 'bestanden ✓' : 'noch nicht bestanden'); }
+  if (state.b >= 0) { el.style.display = 'block'; el.innerHTML = '<strong>' + UI.best + '</strong>' + state.b + ' % – ' + (state.b >= PASS ? 'bestanden ✓' : 'noch nicht bestanden'); }
 }
 function testBuild() {
   test = { items: [], submitted: false, confirmUnanswered: false };

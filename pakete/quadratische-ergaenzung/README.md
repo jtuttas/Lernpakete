@@ -1,6 +1,6 @@
 # Quadratische Ergänzung
 
-Von der Normalform zur Scheitelpunktform: binomische Formeln, Flächenmodell, Schritt-für-Schritt-Rechner (auch a ≠ 1), Parabel-Plotter, Extremwerte und quadratische Gleichungen – mit Hilfegrafiken und Abschlusstest in neun Aufgabenformaten.
+Von der Normalform zur Scheitelpunktform: binomische Formeln, Flächenmodell, Schritt-für-Schritt-Rechner (auch a ≠ 1), Parabel-Plotter, Extremwerte und quadratische Gleichungen – mit Hilfegrafiken und Abschlusstest in neun Aufgabenformaten. Im MMBbS-Design.
 
 - **Zielgruppe:** FIAE, FISI, FIDP
 - **Lernfeld:** Mathematische Grundlagen

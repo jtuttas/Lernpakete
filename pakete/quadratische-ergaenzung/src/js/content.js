@@ -142,7 +142,7 @@ function plotSVG(curves, marks) {
     if (m.vline !== undefined) g += '<line x1="' + sx(m.vline) + '" y1="0" x2="' + sx(m.vline) + '" y2="' + H + '" style="stroke:var(--orange);stroke-dasharray:5 5"/>';
     if (m.x !== undefined && m.y >= Y0 && m.y <= Y1) g += '<circle cx="' + sx(m.x) + '" cy="' + sy(m.y) + '" r="5" style="fill:var(--orange)"/>' + (m.label ? '<text x="' + (sx(m.x) + 10) + '" y="' + (sy(m.y) - 12) + '" class="l">' + m.label + '</text>' : '');
   });
-  return '<svg class="qsvg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" style="max-width:100%;height:auto;background:#010601;border:1px solid var(--line);border-radius:4px" role="img" aria-label="Koordinatensystem mit Parabel">' + g + '</svg>';
+  return '<svg class="qsvg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" style="max-width:100%;height:auto;background:var(--bg2);border:1px solid var(--line);border-radius:4px" role="img" aria-label="Koordinatensystem mit Parabel">' + g + '</svg>';
 }
 function num(v) { return (v < 0 ? MI : '') + Math.abs(v); }
 
