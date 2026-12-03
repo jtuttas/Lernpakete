@@ -443,6 +443,31 @@ if (/[?&]selftest/.test(location.search)) {
   console.log('SELFTEST ' + JSON.stringify(window.__selftest));
 }
 
+/* ================= Formeln (LaTeX via KaTeX, offline im Paket) ================= */
+// Formeln im Text als \( … \) (inline) oder \[ … \] bzw. $$ … $$ (abgesetzt). Auch dynamisch
+// erzeugte Inhalte (Aufgaben, Feedback, Werkzeuge) werden automatisch gesetzt.
+var MATH_OPTS = { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }],
+  throwOnError: false, ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'select', 'svg'] };
+function renderMath(el) {
+  if (typeof renderMathInElement !== 'function' || !el || el.nodeType !== 1) return;
+  if (!/\\\(|\\\[|\$\$/.test(el.textContent)) return;
+  try { renderMathInElement(el, MATH_OPTS); } catch (e) {}
+}
+if (typeof renderMathInElement === 'function') {
+  renderMath(document.body);
+  var mathObs = new MutationObserver(function (muts) {
+    var targets = [];
+    muts.forEach(function (m) {
+      Array.prototype.forEach.call(m.addedNodes, function (n) {
+        var el = n.nodeType === 3 ? n.parentNode : n;          // per innerHTML gesetzter Text: Elternelement setzen
+        if (el && el.nodeType === 1 && !(el.closest && el.closest('.katex')) && targets.indexOf(el) < 0) targets.push(el);
+      });
+    });
+    targets.forEach(renderMath);
+  });
+  mathObs.observe(document.body, { childList: true, subtree: true });
+}
+
 /* ================= Start ================= */
 var startPage = parseInt(SCORM.get('cmi.core.lesson_location'), 10);
 if (isNaN(startPage) && !lms && typeof state.p === 'number') startPage = state.p;

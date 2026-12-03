@@ -41,7 +41,15 @@ function asciiV(a, d, e) {    // Eingabeform für den Selbsttest
   return s;
 }
 function aPre(a) { a = toR(a); return a.n === a.d ? '' : a.n === -a.d ? MI : rStr(a) + '·'; }
-function M(s) { return '<span class="mono">' + s + '</span>'; }
+/* Formeln als LaTeX (KaTeX setzt \( … \) automatisch); Unicode-Terme werden umgewandelt.
+   In SVG-Grafiken und <select>-Optionen bleibt die Unicode-Schreibweise (dort kein Formelsatz). */
+function tex(s) {
+  return String(s).replace(/−/g, '-').replace(/²/g, '^{2}').replace(/·/g, '\\cdot ').replace(/±/g, '\\pm ')
+    .replace(/√(\d+)/g, '\\sqrt{$1}').replace(/x₁/g, 'x_1').replace(/x₂/g, 'x_2')
+    .replace(/(\d+)\/(\d+)/g, '\\tfrac{$1}{$2}').replace(/ \| /g, ' \\mid ').replace(/≠/g, '\\neq ').replace(/;\s+/g, ';\\quad ');
+}
+function M(s) { return '\\(' + tex(s) + '\\)'; }
+function C(s) { return '<code>' + s + '</code>'; }   // Eingabebeispiele (was getippt wird) – kein Formelsatz
 function pickNZ(lo, hi) { var v; do { v = rnd(lo, hi); } while (v === 0); return v; }
 function randA1(dLo, dHi, eLo, eHi) {   // f(x) = (x + d)² + e = x² + 2d·x + d² + e
   var d = pickNZ(dLo || -6, dHi || 6), e = rnd(eLo === undefined ? -9 : eLo, eHi === undefined ? 9 : eHi);
@@ -234,10 +242,10 @@ var GEN = {
   fVertexForm: function () {
     var a = pick([1, 1, 2, -1]), d = pickNZ(-4, 4), e = rnd(-9, 9), b = 2 * a * d, c = a * d * d + e;
     return { type: 'fill', q: 'Bringe ' + M('f(x) = ' + poly(a, b, c)) + ' in die <b>Scheitelpunktform</b>. <span class="hint">(Eingabe z. B. (x+3)^2-4 oder 2(x-1)^2+5)</span>', ans: asciiV(a, d, e),
-      answer: asciiV(a, d, e), pattern: asciiV(a, d, e), solution: vform(a, d, e), placeholder: 'f(x) = …',
+      answer: asciiV(a, d, e), pattern: asciiV(a, d, e), solution: M(vform(a, d, e)), placeholder: 'f(x) = …',
       check: function (v) {
         var p = parseVForm(v);
-        if (!p) return { ok: false, msg: 'Die Eingabe hat nicht die Form a(x+d)^2+e, z. B. ' + M('(x+3)^2-4') + '.' };
+        if (!p) return { ok: false, msg: 'Die Eingabe hat nicht die Form a(x+d)^2+e, z. B. ' + C('(x+3)^2-4') + '.' };
         if (near(p.a, a) && near(p.d, d) && near(p.e, e)) return { ok: true };
         var t = [];
         if (!near(p.a, a)) t.push('Der Faktor vor der Klammer muss a = ' + num(a) + ' sein.');
@@ -254,10 +262,10 @@ var GEN = {
   fScheitel: function () {
     var r = randA1(-6, 6, -9, 9);
     return { type: 'fill', q: 'Gib den <b>Scheitelpunkt</b> von ' + M('f(x) = ' + poly(1, r.b, r.c)) + ' an. <span class="hint">(Eingabe: S(x|y), z. B. S(2|-5))</span>', ans: 'S(' + (-r.d) + '|' + r.e + ')',
-      answer: 'S(' + (-r.d) + '|' + r.e + ')', pattern: (-r.d) + '|' + r.e, solution: vertexStr(r.d, r.e), placeholder: 'S(x|y)',
+      answer: 'S(' + (-r.d) + '|' + r.e + ')', pattern: (-r.d) + '|' + r.e, solution: M(vertexStr(r.d, r.e)), placeholder: 'S(x|y)',
       check: function (v) {
         var p = parseVertex(v);
-        if (!p) return { ok: false, msg: 'Bitte im Format ' + M('S(x|y)') + ' eingeben, z. B. ' + M('S(2|-5)') + '.' };
+        if (!p) return { ok: false, msg: 'Bitte im Format ' + C('S(x|y)') + ' eingeben, z. B. ' + C('S(2|-5)') + '.' };
         if (near(p.x, -r.d) && near(p.y, r.e)) return { ok: true };
         if (near(p.x, r.d) && near(p.y, r.e)) return { ok: false, msg: 'Die y-Koordinate stimmt, aber x_S hat das falsche Vorzeichen: (x + ' + rPar(r.d) + ')² = (x − ' + rPar(-r.d) + ')².' };
         if (near(p.y, r.c)) return { ok: false, msg: 'y_S ist nicht c – rechne erst die Scheitelpunktform aus.' };
@@ -269,7 +277,7 @@ var GEN = {
   fLoesung: function () {
     var r1 = rnd(-7, 3), r2 = r1 + 2 * rnd(1, 4), b = -(r1 + r2), c = r1 * r2, d = b / 2, q = d * d - c, s = Math.sqrt(q);
     return { type: 'fill', q: 'Löse ' + M(poly(1, b, c) + ' = 0') + ' mit quadratischer Ergänzung. <span class="hint">(Eingabe z. B. x1 = 2; x2 = -4)</span>', ans: 'x1=' + r1 + ';x2=' + r2,
-      answer: 'x1=' + r1 + '; x2=' + r2, pattern: r1 + ';' + r2, solution: 'x₁ = ' + num(r1) + '; x₂ = ' + num(r2), placeholder: 'x1 = …; x2 = …',
+      answer: 'x1=' + r1 + '; x2=' + r2, pattern: r1 + ';' + r2, solution: M('x₁ = ' + num(r1) + '; x₂ = ' + num(r2)), placeholder: 'x1 = …; x2 = …',
       check: function (v) {
         var n = parseRoots(v);
         if (!n.length) return { ok: false, msg: 'Keine Zahl erkannt.' };
@@ -318,7 +326,7 @@ var GEN = {
   },
   clozeBinom: function () {
     var k = rnd(3, 9), o = [String(2 * k), String(k), String(k * k)];
-    return { type: 'cloze', parts: [M('(x + ' + k + ')² = x² + '), { o: o, a: String(2 * k) }, M('x + '), { o: o, a: String(k * k) }, M(' und (x ' + MI + ' ' + k + ')² = x² '), { o: ['+', MI], a: MI }, M(' ' + (2 * k) + 'x + ' + (k * k))] };
+    return { type: 'cloze', parts: [M('(x + ' + k + ')² = x² + '), { o: o, a: String(2 * k) }, M('x + '), { o: o, a: String(k * k) }, ' und ' + M('(x ' + MI + ' ' + k + ')² = x² '), { o: ['+', MI], a: MI }, M(' ' + (2 * k) + 'x + ' + (k * k))] };
   },
   /* --- Handlung: Parabel verschieben --- */
   perfShift: function () {
@@ -379,8 +387,8 @@ var MODULE = {
       inner += svgCell(ox + A + 3, oy + A + 3, B, B, b > 1 ? 'b²' : '', 'e', 'q');
       inner += svgText(ox + A / 2, 12, 'a = ' + a, 's') + svgText(ox + A + 3 + B / 2, 12, 'b = ' + b, 's');
       $('#faFig').innerHTML = svgBox(ox + A + B + 20, oy + A + B + 14, inner, 'Flächenmodell (a + b)²');
-      $('#faOut').innerHTML = '(' + a + ' + ' + b + ')² = ' + ((a + b) * (a + b)) + '<br>a² + 2ab + b² = ' + (a * a) + ' + ' + (2 * a * b) + ' + ' + (b * b) + ' = <b>' + (a * a + 2 * a * b + b * b) + '</b><br>' +
-        '<span style="color:var(--err)">a² + b² = ' + (a * a + b * b) + ' ✗ (es fehlen die beiden Rechtecke 2ab = ' + (2 * a * b) + ')</span>';
+      $('#faOut').innerHTML = M('(' + a + ' + ' + b + ')² = ' + ((a + b) * (a + b))) + '<br>' + M('a² + 2ab + b² = ' + (a * a) + ' + ' + (2 * a * b) + ' + ' + (b * b) + ' = ' + (a * a + 2 * a * b + b * b)) + ' ✓<br>' +
+        '<span style="color:var(--err)">' + M('a² + b² = ' + (a * a + b * b)) + ' ✗ – es fehlen die beiden Rechtecke ' + M('2ab = ' + (2 * a * b)) + '</span>';
     }
     fa.addEventListener('input', area); fb2.addEventListener('input', area); area();
 
@@ -394,8 +402,8 @@ var MODULE = {
       inner += filled ? svgCell(ox + X + 3, oy + X + 3, H, H, H > 30 ? h + '²' : '', 'h', 'tb') : svgCell(ox + X + 3, oy + X + 3, H, H, '?', 'e', 'q');
       inner += svgText(ox + X / 2, 12, 'x', 's') + svgText(ox + X + 3 + H / 2, 12, String(h), 's');
       $('#pzFig').innerHTML = svgBox(ox + X + H + 20, oy + X + H + 14, inner, 'Ergänzung zum Quadrat');
-      $('#pzOut').innerHTML = 'x² + ' + b + 'x = x² + 2·' + h + '·x' + (filled
-        ? '<br>Ergänzt: x² + ' + b + 'x <b>+ ' + (h * h) + '</b> = <b>(x + ' + h + ')²</b><br>Damit der Wert gleich bleibt: x² + ' + b + 'x = (x + ' + h + ')² <b>' + MI + ' ' + (h * h) + '</b>'
+      $('#pzOut').innerHTML = M('x² + ' + b + 'x = x² + 2·' + h + '·x') + (filled
+        ? '<br>Ergänzt: ' + M('x² + ' + b + 'x + ' + (h * h) + ' = (x + ' + h + ')²') + '<br>Damit der Wert gleich bleibt: ' + M('x² + ' + b + 'x = (x + ' + h + ')² − ' + (h * h))
         : '<br>Es fehlt die Ecke mit Seitenlänge ' + h + ' – klicke auf „Ecke ergänzen“.');
     }
     pb.addEventListener('input', function () { filled = false; puzzle(); });
@@ -412,20 +420,20 @@ var MODULE = {
         var ba = rDiv(b, a), d = rDiv(ba, 2), dd = rMul(d, d), e = rSub(c, rMul(a, dd));
         steps.push(['Normalform', 'f(x) = ' + poly(a, b, c)]);
         var inner = 'x²' + (ba.n ? signed(ba).replace(/(\d+\/\d+)$/, '$1') + (ba.d !== 1 ? '·' : '') + 'x' : '');
-        if (a !== 1) steps.push(['Leitkoeffizient a = ' + num(a) + ' ausklammern (nur aus x² und x)', 'f(x) = ' + aPre(a) + '(' + inner + ')' + signed(c)]);
-        steps.push(['Hälfte des Koeffizienten von x quadrieren: (' + rStr(ba) + ' / 2)² = ' + rPar(d) + '² = ' + rStr(dd) + ' – addieren und wieder abziehen',
+        if (a !== 1) steps.push(['Leitkoeffizient ' + M('a = ' + num(a)) + ' ausklammern (nur aus ' + M('x²') + ' und ' + M('x') + ')', 'f(x) = ' + aPre(a) + '(' + inner + ')' + signed(c)]);
+        steps.push(['Hälfte des Koeffizienten von x quadrieren: ' + M('(' + rStr(ba) + ' / 2)² = ' + rPar(d) + '² = ' + rStr(dd)) + ' – addieren und wieder abziehen',
           'f(x) = ' + (a !== 1 ? aPre(a) + '(' : '') + inner + ' + ' + rStr(dd) + ' ' + MI + ' ' + rStr(dd) + (a !== 1 ? ')' : '') + signed(c)]);
         steps.push(['Binomische Formel anwenden', 'f(x) = ' + (a !== 1 ? aPre(a) + '(' : '') + binom(d) + ' ' + MI + ' ' + rStr(dd) + (a !== 1 ? ')' : '') + signed(c)]);
-        if (a !== 1) steps.push(['Klammer auflösen: ' + num(a) + ' · (' + MI + rStr(dd) + ') = ' + rStr(rMul(-a, dd)), 'f(x) = ' + aPre(a) + binom(d) + signed(rMul(-a, dd)) + signed(c)]);
+        if (a !== 1) steps.push(['Klammer auflösen: ' + M(num(a) + ' · (' + MI + rStr(dd) + ') = ' + rStr(rMul(-a, dd))), 'f(x) = ' + aPre(a) + binom(d) + signed(rMul(-a, dd)) + signed(c)]);
         steps.push(['Zusammenfassen → Scheitelpunktform', 'f(x) = ' + vform(a, d, e)]);
-        steps.push(['Scheitelpunkt ablesen (Vorzeichen in der Klammer umkehren)', vertexStr(d, e) + (a > 0 ? ' – Tiefpunkt (a > 0)' : ' – Hochpunkt (a < 0)')]);
+        steps.push(['Scheitelpunkt ablesen (Vorzeichen in der Klammer umkehren) – ' + (a > 0 ? 'Tiefpunkt, weil a > 0' : 'Hochpunkt, weil a < 0'), vertexStr(d, e)]);
         return true;
       }
       function next() {
         if (!steps.length && !build()) return;
         if (pos >= steps.length) return;
         var s = steps[pos++], li = document.createElement('li');
-        li.innerHTML = '<span class="st"><span class="comment">' + s[0] + '</span><br><b class="mono">' + s[1] + '</b></span>';
+        li.innerHTML = '<span class="st"><span class="comment">' + s[0] + '</span><br>' + M(s[1]) + '</span>';
         list.appendChild(li);
         if (pos === steps.length) fb(f, 'ok', '<b>Fertig!</b> ' + M(steps[steps.length - 2][1]));
       }
@@ -444,7 +452,7 @@ var MODULE = {
       $('#plVals').textContent = 'a = ' + rStr(aR) + ', b = ' + num(b) + ', c = ' + num(c);
       $('#plFig').innerHTML = plotSVG([{ f: function (x) { return a * x * x + b * x + c; } }], [{ vline: xs }, { x: xs, y: ys, label: 'S' }]);
       var disc = rVal(e) / a, n = Math.abs(ys) < 1e-12 ? 1 : (ys < 0) === (a > 0) ? 2 : 0;
-      $('#plOut').innerHTML = 'Normalform: <b>f(x) = ' + poly(aR, b, c) + '</b><br>Scheitelpunktform: <b>f(x) = ' + vform(aR, d, e) + '</b><br>Scheitelpunkt: <b>' + vertexStr(d, e) + '</b> (' + (a > 0 ? 'Tiefpunkt' : 'Hochpunkt') + ')' +
+      $('#plOut').innerHTML = 'Normalform: ' + M('f(x) = ' + poly(aR, b, c)) + '<br>Scheitelpunktform: ' + M('f(x) = ' + vform(aR, d, e)) + '<br>Scheitelpunkt: ' + M(vertexStr(d, e)) + ' (' + (a > 0 ? 'Tiefpunkt' : 'Hochpunkt') + ')' +
         '<br>Nullstellen: <b>' + (n === 2 ? 'zwei' : n === 1 ? 'eine' : 'keine') + '</b>' + (Math.abs(ys) > 12 ? ' <span class="comment">Scheitelpunkt liegt außerhalb des Ausschnitts</span>' : '');
     }
     [pa, pbb, pc].forEach(function (i) { i.addEventListener('input', plot); });
