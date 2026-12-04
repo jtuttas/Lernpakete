@@ -50,15 +50,17 @@
   /* ---------- Zustand ---------- */
   var cv = document.getElementById('game'), ctx = cv.getContext('2d');
   var DPR = Math.min(2, window.devicePixelRatio || 1);
-  var VIEW = COLS * T;   // logische Zeichenfläche (504 × 504), wird auf die verfügbare Fläche skaliert
+  var HUD_TOP = 46, HUD_BOT = 40;                       // Arcade-Leisten im Spielfeld
+  var VIEW_W = COLS * T, VIEW_H = ROWS * T + HUD_TOP + HUD_BOT;   // logische Fläche 504 × 590
   var stage = document.getElementById('stage');
   function fit() {
     var w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
-    var size = Math.max(200, Math.floor(Math.min(w, h)));
-    cv.style.width = size + 'px'; cv.style.height = size + 'px';
-    cv.width = Math.round(size * DPR); cv.height = Math.round(size * DPR);
-    var k = cv.width / VIEW; ctx.setTransform(k, 0, 0, k, 0, 0);
+    var k = Math.max(0.4, Math.min(w / VIEW_W, h / VIEW_H));
+    var cw = Math.floor(VIEW_W * k), ch = Math.floor(VIEW_H * k);
+    cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+    cv.width = Math.round(cw * DPR); cv.height = Math.round(ch * DPR);
+    var s2 = cv.width / VIEW_W; ctx.setTransform(s2, 0, 0, s2, 0, 0);
   }
   if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else window.addEventListener('resize', fit);
   fit();
@@ -143,8 +145,12 @@
     setWant(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? DIRS[3] : DIRS[1]) : (dy > 0 ? DIRS[2] : DIRS[0]));
     if (phase === 'ready') begin();
   });
-  $('btnStart').addEventListener('click', function () { newGame(); cv.focus(); });
-  $('btnPause').addEventListener('click', togglePause);
+  cv.addEventListener('click', function () {
+    cv.focus();
+    if (phase === 'title' || phase === 'over') newGame();
+    else if (phase === 'ready') begin();
+    else if (phase === 'play' || phase === 'pause') togglePause();
+  });
   document.addEventListener('visibilitychange', function () { if (document.hidden && phase === 'play') togglePause(); });
 
   /* ---------- Spielablauf ---------- */
@@ -152,12 +158,12 @@
     score = 0; lives = LIVES; level = 1;
     loadMap(); resetActors();
     phase = 'ready'; msg = 'Bereit? Pfeiltaste drücken'; msgT = 0;
-    $('btnPause').disabled = false; $('report').className = 'fb'; hud();
+    hud();
   }
   function begin() { phase = 'play'; msg = ''; }
   function togglePause() {
-    if (phase === 'play') { phase = 'pause'; msg = 'Pause – P drücken'; $('btnPause').textContent = 'Weiter'; }
-    else if (phase === 'pause') { phase = 'play'; msg = ''; $('btnPause').textContent = 'Pause'; }
+    if (phase === 'play') { phase = 'pause'; msg = 'PAUSE – P oder Klick'; }
+    else if (phase === 'pause') { phase = 'play'; msg = ''; }
   }
   function speeds() {
     return { player: Math.min(9, 7 + 0.35 * (level - 1)), bug: Math.min(9, 5.7 + 0.45 * (level - 1)), fright: 3.8, house: 3.5 };
@@ -271,7 +277,7 @@
   /* ---------- Moodle-Rückmeldung ---------- */
   function pct(s) { return Math.min(100, Math.round(100 * s / TARGET)); }
   function gameOver() {
-    phase = 'over'; msg = 'Spiel vorbei – ' + score + ' Punkte';
+    phase = 'over'; msg = '';
     games++; history.unshift(score); history = history.slice(0, 5);
     var improved = score > best; if (improved) best = score;
     var p = pct(score), bp = pct(best);
@@ -289,33 +295,87 @@
     }
     SCORM.saveState({ b: best, g: games, h: history });
     SCORM.commit();
-    var r = $('report');
-    r.className = 'fb show ' + (p >= PASS ? 'ok' : 'info');
-    r.innerHTML = '<b>' + (p >= PASS ? 'Bestanden!' : 'Spiel beendet.') + '</b> Du hast <b>' + score.toLocaleString('de-DE') + ' Punkte</b> erreicht – das sind <b>' + p + ' %</b> von ' + TARGET.toLocaleString('de-DE') + ' Punkten. ' +
-      (lms ? (improved ? 'Neues Bestergebnis – an Moodle übermittelt (' + bp + ' %).' : 'In Moodle bleibt dein Bestergebnis von ' + best.toLocaleString('de-DE') + ' Punkten (' + bp + ' %) gespeichert.')
-           : 'Offline-Modus: Es wurde nichts an Moodle übermittelt.') +
-      (p < PASS ? ' Für „bestanden“ brauchst du ' + Math.ceil(TARGET * PASS / 100).toLocaleString('de-DE') + ' Punkte.' : '');
-    $('btnPause').disabled = true; $('btnStart').textContent = 'Neues Spiel';
+    result = { score: score, p: p, bp: bp, improved: improved };
+    say((p >= PASS ? 'Bestanden. ' : 'Spiel vorbei. ') + score + ' Punkte, ' + p + ' Prozent. ' +
+      (lms ? (improved ? 'Neues Bestergebnis an Moodle übermittelt.' : 'In Moodle bleibt dein Bestergebnis gespeichert.') : 'Offline-Modus, nichts an Moodle übermittelt.'));
     hud();
   }
 
   /* ---------- Anzeige ---------- */
-  function hud() {
-    $('hudScore').textContent = (score || 0).toLocaleString('de-DE');
-    $('hudPct').textContent = pct(score || 0) + ' %';
-    $('hudLives').textContent = lives > 0 ? '●'.repeat(lives) : '–'; $('hudLives').setAttribute('aria-label', (lives || 0) + ' Leben');
-    $('hudLevel').textContent = level || 1;
-    $('hudBest').textContent = best.toLocaleString('de-DE') + ' (' + pct(best) + ' %)';
-    $('hudBits').textContent = bitsLeft === undefined ? '–' : bitsLeft;
-    $('hudHist').textContent = history.length ? history.map(function (h) { return h.toLocaleString('de-DE'); }).join(' · ') : 'noch keine Spiele';
-    var bar = $('pctBar'); bar.style.width = pct(score || 0) + '%';
+  var result = null, lastSay = '';
+  function say(t) { var el = $('sr'); if (el && t !== lastSay) { el.textContent = t; lastSay = t; } }
+  function hud() { /* Anzeige erfolgt im Spielfeld (drawHud); hier nur Ansage für Screenreader */
+    if (phase === 'play' || phase === 'ready') say('Level ' + level + ', ' + lives + ' Leben');
+  }
+  function fmt(n) { return (n || 0).toLocaleString('de-DE'); }
+  function txt(t, x, y, size, color, align, weight) {
+    ctx.font = (weight || 'bold') + ' ' + size + 'px Roboto, Arial, sans-serif'; ctx.fillStyle = color;
+    ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y);
+  }
+  function miniBot(x, y, s) {
+    ctx.fillStyle = C.creme; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    ctx.fillStyle = C.player; ctx.fillRect(x - s / 4 - 1, y - s / 6, 3, 3); ctx.fillRect(x + s / 4 - 2, y - s / 6, 3, 3);
+  }
+  function drawHud(time) {
+    var W = VIEW_W, H = VIEW_H, yb = HUD_TOP + ROWS * T;
+    // obere Leiste: Punkte · Bestwert · Level
+    ctx.fillStyle = C.player; ctx.fillRect(0, 0, W, HUD_TOP);
+    ctx.fillStyle = C.patch; ctx.fillRect(0, HUD_TOP - 3, W, 3);
+    txt('PUNKTE', 12, 13, 10, C.wall); txt(fmt(score), 12, 30, 20, C.creme);
+    txt('BESTWERT', W / 2, 13, 10, C.wall, 'center'); txt(fmt(best), W / 2, 30, 17, C.creme, 'center');
+    txt('LEVEL', W - 12, 13, 10, C.wall, 'right'); txt(String(level || 1), W - 12, 30, 20, C.creme, 'right');
+    // untere Leiste: Leben · Moodle-Fortschritt · Bits
+    ctx.fillStyle = C.player; ctx.fillRect(0, yb, W, HUD_BOT);
+    for (var i = 0; i < Math.max(0, lives); i++) miniBot(18 + i * 22, yb + HUD_BOT / 2, 14);
+    var bx = 100, bw = 290, by = yb + 23, pc = pct(score || 0);
+    txt('MOODLE ' + pc + ' %' + (pc >= PASS ? ' · BESTANDEN' : ' · BESTANDEN AB ' + PASS + ' %'), bx, yb + 11, 10, C.wall);
+    ctx.fillStyle = 'rgba(251,248,244,.25)'; ctx.fillRect(bx, by, bw, 8);
+    ctx.fillStyle = pc >= PASS ? '#dcefe0' : C.creme; ctx.fillRect(bx, by, bw * pc / 100, 8);
+    ctx.fillStyle = C.patch; ctx.fillRect(bx + bw * PASS / 100 - 1, by - 3, 3, 14);
+    txt('BITS', W - 12, yb + 11, 10, C.wall, 'right'); txt(String(bitsLeft), W - 12, yb + 27, 15, C.creme, 'right');
+  }
+  function panel(h) {   // halbtransparente Tafel über dem Labyrinth
+    var w = 420, x = (VIEW_W - w) / 2, y = (ROWS * T - h) / 2;
+    ctx.fillStyle = 'rgba(20,81,137,.94)'; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = C.patch; ctx.fillRect(x, y + h - 4, w, 4);
+    return { x: x, y: y, w: w, cx: VIEW_W / 2 };
+  }
+  function drawTitle(time) {
+    var b = panel(330), y = b.y + 34;
+    txt('BYTE-JAGD', b.cx, y, 30, C.creme, 'center'); y += 34;
+    txt('Sammle alle Bits – weiche den Bugs aus!', b.cx, y, 13, C.wall, 'center', 'normal'); y += 34;
+    var rows = [['bit', 'Bit', '10'], ['patch', 'Patch (Bugs werden fangbar)', '50'], ['bug', 'Bug fangen', '200 · 400 · 800 · 1.600'], ['lvl', 'Level geschafft', '500']];
+    rows.forEach(function (r) {
+      var ix = b.x + 46;
+      if (r[0] === 'bit') { ctx.fillStyle = C.wall; ctx.fillRect(ix - 3, y - 3, 6, 6); }
+      if (r[0] === 'patch') { ctx.fillStyle = C.patch; ctx.beginPath(); ctx.arc(ix, y, 7, 0, Math.PI * 2); ctx.fill(); }
+      if (r[0] === 'bug') { ctx.fillStyle = BUGS[0].color; ctx.beginPath(); ctx.ellipse(ix, y, 6, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.creme; ctx.lineWidth = 1; ctx.stroke(); }
+      if (r[0] === 'lvl') { txt('★', ix, y, 14, C.patch, 'center'); }
+      txt(r[1], ix + 20, y, 13, C.creme, 'left', 'normal'); txt(r[2], b.x + b.w - 24, y, 13, C.creme, 'right'); y += 28;
+    });
+    y += 6;
+    txt('Moodle: ' + fmt(TARGET) + ' Punkte = 100 % · bestanden ab ' + fmt(Math.ceil(TARGET * PASS / 100)), b.cx, y, 12, C.wall, 'center', 'normal'); y += 34;
+    if (Math.floor(time * 2) % 2 === 0) txt('LEERTASTE ODER KLICK ZUM STARTEN', b.cx, y, 14, C.patch, 'center');
+    y += 24; txt('Pfeiltasten / W A S D · P = Pause', b.cx, y, 11, C.wall, 'center', 'normal');
+  }
+  function drawGameOver(time) {
+    var r = result || { score: 0, p: 0, bp: 0 }, pass = r.p >= PASS, b = panel(250), y = b.y + 34;
+    txt('SPIEL VORBEI', b.cx, y, 26, C.creme, 'center'); y += 40;
+    txt(fmt(r.score) + ' PUNKTE', b.cx, y, 22, C.patch, 'center'); y += 30;
+    txt(r.p + ' % der Moodle-Bewertung – ' + (pass ? 'bestanden' : 'noch nicht bestanden'), b.cx, y, 13, C.creme, 'center', 'normal'); y += 24;
+    var line = lms ? (r.improved ? 'Neues Bestergebnis an Moodle übermittelt (' + r.bp + ' %)' : 'In Moodle zählt dein Bestwert: ' + fmt(best) + ' Punkte (' + r.bp + ' %)')
+                   : 'Offline-Modus – nichts an Moodle übermittelt';
+    txt(line, b.cx, y, 12, C.wall, 'center', 'normal'); y += 22;
+    if (!pass) { txt('Bestanden ab ' + fmt(Math.ceil(TARGET * PASS / 100)) + ' Punkten', b.cx, y, 12, C.wall, 'center', 'normal'); }
+    y += 34;
+    if (Math.floor(time * 2) % 2 === 0) txt('LEERTASTE ODER KLICK: NEUES SPIEL', b.cx, y, 14, C.patch, 'center');
   }
   function drawWalls() {
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, COLS * T, ROWS * T);
     for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
       var c = MAP[y][x];
       if (c === '#') {
-        ctx.fillStyle = C.wall; ctx.fillRect(x * T, y * T, T, T);
+        ctx.fillStyle = C.wall; ctx.fillRect(x * T - 0.4, y * T - 0.4, T + 0.8, T + 0.8);
         ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.beginPath();
         var isW = function (xx, yy) { return yy < 0 || yy >= ROWS || xx < 0 || xx >= COLS || MAP[yy][xx] === '#'; };
         if (!isW(x, y - 1)) { ctx.moveTo(x * T, y * T + 1); ctx.lineTo(x * T + T, y * T + 1); }
@@ -384,24 +444,23 @@
     ctx.fillStyle = C.text; ctx.beginPath(); ctx.arc(-1.8, 9.2, 0.7, 0, Math.PI * 2); ctx.arc(1.8, 9.2, 0.7, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
-  function drawOverlay() {
-    popups.forEach(function (q) {
-      ctx.fillStyle = C.line; ctx.font = 'bold 13px Roboto, Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(q.txt, q.x * T + T / 2, q.y * T + T / 2 - (1 - q.t) * 14);
-    });
-    var text = msg;
-    if (phase === 'title') text = 'Byte-Jagd – „Spiel starten“ klicken';
-    if (!text) return;
-    ctx.font = 'bold 15px Roboto, Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var w = Math.min(COLS * T - 20, ctx.measureText(text).width + 32), x = COLS * T / 2, y = 11 * T + T / 2;
-    ctx.fillStyle = 'rgba(20,81,137,.92)'; ctx.fillRect(x - w / 2, y - 18, w, 36);
+  function drawOverlay(time) {
+    popups.forEach(function (q) { txt(q.txt, q.x * T + T / 2, q.y * T + T / 2 - (1 - q.t) * 14, 13, C.line, 'center'); });
+    if (phase === 'title') { drawTitle(time); return; }
+    if (phase === 'over') { drawGameOver(time); return; }
+    if (!msg) return;
+    ctx.font = 'bold 15px Roboto, Arial'; var w = Math.min(COLS * T - 20, ctx.measureText(msg).width + 32), x = COLS * T / 2, y = 11 * T + T / 2;
+    ctx.fillStyle = 'rgba(20,81,137,.94)'; ctx.fillRect(x - w / 2, y - 18, w, 36);
     ctx.fillStyle = C.patch; ctx.fillRect(x - w / 2, y + 15, w, 3);
-    ctx.fillStyle = C.creme; ctx.fillText(text, x, y);
+    txt(msg, x, y, 15, C.creme, 'center');
   }
   function draw(time) {
+    ctx.save(); ctx.translate(0, HUD_TOP);
     drawWalls(); drawItems(time);
     if (phase !== 'title') { bugs.forEach(function (b) { drawBug(b, time); }); drawPlayer(); }
-    drawOverlay();
+    drawOverlay(time);
+    ctx.restore();
+    drawHud(time);
   }
 
   var last = 0;
@@ -413,8 +472,6 @@
 
   /* ---------- Start ---------- */
   $('lmsState').textContent = lms ? '● mit Moodle verbunden' : '○ Offline-Modus (ohne Bewertung)';
-  $('targetPts').textContent = TARGET.toLocaleString('de-DE');
-  $('passPts').textContent = Math.ceil(TARGET * PASS / 100).toLocaleString('de-DE');
   loadMap(); resetActors(); score = 0; lives = LIVES; level = 1; phase = 'title'; msg = '';
   hud();
   requestAnimationFrame(loop);

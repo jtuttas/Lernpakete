@@ -7,7 +7,7 @@ Jedes Paket enthält Infoseiten mit interaktiven Werkzeugen, Kurz-Checks, einen 
 
 | Paket | Zielgruppe | Lernfeld | Kapitel | Testaufgaben | Download (RAW) | Beschreibung | Stand |
 |---|---|---|---|---|---|---|---|
-| **Byte-Jagd (Labyrinth-Spiel)** | alle Klassen | Spiel / Motivation | 1 | 0 | [⬇ ZIP](https://raw.githubusercontent.com/jtuttas/Lernpakete/main/pakete/byte-jagd/Byte_Jagd_SCORM.zip) | [Details](pakete/byte-jagd/README.md) | 2026-12-03 |
+| **Byte-Jagd (Labyrinth-Spiel)** | alle Klassen | Spiel / Motivation | 1 | 0 | [⬇ ZIP](https://raw.githubusercontent.com/jtuttas/Lernpakete/main/pakete/byte-jagd/Byte_Jagd_SCORM.zip) | [Details](pakete/byte-jagd/README.md) | 2026-12-04 |
 | **Quadratische Ergänzung** | FIAE, FISI, FIDP | Mathematische Grundlagen | 8 | 16 | [⬇ ZIP](https://raw.githubusercontent.com/jtuttas/Lernpakete/main/pakete/quadratische-ergaenzung/Quadratische_Ergaenzung_SCORM.zip) | [Details](pakete/quadratische-ergaenzung/README.md) | 2026-12-03 |
 | **Zahlensysteme: binär, oktal, hexadezimal** | FIAE, FISI, FIDP | Grundstufe (1. Ausbildungsjahr) | 11 | 16 | [⬇ ZIP](https://raw.githubusercontent.com/jtuttas/Lernpakete/main/pakete/zahlensysteme/Zahlensysteme_SCORM.zip) | [Details](pakete/zahlensysteme/README.md) | 2026-12-03 |
 

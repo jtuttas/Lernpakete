@@ -20,36 +20,16 @@
   .tabs .lms-state{margin-left:auto;align-self:center;color:var(--mm-text-leise)}
   .pane{flex:1;min-height:0}
   .pane[hidden],#paneGame[hidden],#paneInfo[hidden]{display:none}
-  /* Spiel-Reiter: Spielfeld so groß wie möglich */
-  #paneGame{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;padding:10px 12px;background:var(--mm-eisblau)}
-  .stage{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
-  #game{display:block;border-radius:var(--mm-radius);box-shadow:var(--mm-schatten);outline:none;touch-action:none;background:#fff}
+  /* Spiel-Reiter: Spielfeld (mit Arcade-Leisten) so groß wie möglich */
+  #paneGame{display:flex;flex-direction:column;gap:8px;padding:8px;background:var(--mm-eisblau)}
+  .stage{flex:1;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+  #game{display:block;border-radius:var(--mm-radius);box-shadow:var(--mm-schatten);outline:none;touch-action:none;background:#fff;cursor:pointer}
   #game:focus-visible{outline:3px solid var(--mm-blau-hell)}
-  .hud{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
-  .wert{background:#fff;border-radius:var(--mm-radius-karte);box-shadow:var(--mm-schatten);border-top:4px solid var(--mm-blau-dunkel);padding:8px 12px}
-  .wert.gelb{border-top-color:var(--mm-gelb)}
-  .wert span{display:block;font-size:.8rem;color:var(--mm-text-leise)}
-  .wert b{font-size:1.4rem;color:var(--mm-blau-dunkel);font-variant-numeric:tabular-nums}
-  .wert small{color:var(--mm-text-leise)}
-  .reihe{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .balken{height:8px;background:var(--mm-eisblau);border-radius:var(--mm-radius);overflow:hidden;margin-top:6px}
-  .balken i{display:block;height:100%;width:0;background:var(--mm-blau-dunkel);transition:width .2s}
-  .knoepfe{display:flex;gap:8px;flex-wrap:wrap}
-  .knoepfe .btn{flex:1;padding:8px 10px;white-space:nowrap;font-size:.95rem}
-  #report{margin-top:0;font-size:.9rem}
-  .steuer{display:none;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center}
+  .steuer{display:none;flex:none;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,46px);gap:6px;justify-content:center}
   .steuer button{font-size:1.2rem;padding:0}
   .steuer [data-dir="0"]{grid-column:2;grid-row:1}.steuer [data-dir="1"]{grid-column:1;grid-row:2}.steuer [data-dir="2"]{grid-column:2;grid-row:2}.steuer [data-dir="3"]{grid-column:3;grid-row:2}
   @media (pointer:coarse){.steuer{display:grid}}
-  /* Hochformat / schmal: Werte als Leiste unter dem Spielfeld */
-  @media (max-aspect-ratio:1/1),(max-width:700px){
-    #paneGame{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
-    .hud{flex-direction:row;flex-wrap:wrap;overflow:visible}
-    .hud .wert{flex:1 1 90px;padding:6px 10px}.hud .wert b{font-size:1.1rem}
-    .hud .reihe{display:contents}
-    .hud .knoepfe,.hud #report,.hud .steuer{flex-basis:100%}
-    .hud .nurbreit{display:none}
-  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   /* Infos-Reiter */
   #paneInfo{overflow:auto}
   #paneInfo main{margin:0 auto;padding:20px 24px 32px}
@@ -72,32 +52,14 @@
 </nav>
 
 <section class="pane" id="paneGame" role="tabpanel" aria-labelledby="tabGame">
-  <div class="stage" id="stage"><canvas id="game" tabindex="0" aria-label="Spielfeld Byte-Jagd. Steuerung mit Pfeiltasten oder W A S D, P für Pause."></canvas></div>
-  <aside class="hud" aria-label="Spielstand">
-    <div class="wert"><span>Punkte</span><b id="hudScore">0</b> <small>= <span id="hudPct" style="display:inline">0 %</span></small>
-      <div class="balken" aria-hidden="true"><i id="pctBar"></i></div></div>
-    <div class="reihe">
-      <div class="wert"><span>Leben</span><b id="hudLives">–</b></div>
-      <div class="wert"><span>Level</span><b id="hudLevel">1</b></div>
-    </div>
-    <div class="reihe">
-      <div class="wert"><span>Bits übrig</span><b id="hudBits">–</b></div>
-      <div class="wert gelb"><span>Bestwert</span><b id="hudBest" style="font-size:1rem">0</b></div>
-    </div>
-    <div class="wert nurbreit"><span>Letzte Spiele</span><div id="hudHist" style="font-size:.9rem">–</div></div>
-    <div class="knoepfe">
-      <button class="btn accent" id="btnStart">Spiel starten</button>
-      <button class="btn secondary" id="btnPause" disabled>Pause</button>
-    </div>
-    <div class="steuer" aria-label="Steuerung">
-      <button class="btn secondary" data-dir="0" aria-label="hoch">▲</button>
-      <button class="btn secondary" data-dir="1" aria-label="links">◀</button>
-      <button class="btn secondary" data-dir="2" aria-label="runter">▼</button>
-      <button class="btn secondary" data-dir="3" aria-label="rechts">▶</button>
-    </div>
-    <div class="fb" id="report" role="status"></div>
-    <p class="leise nurbreit" style="margin:0">Pfeiltasten oder W A S D · P = Pause<br>Ziel: <span id="targetPts">4.500</span> Punkte = 100 % · bestanden ab <span id="passPts">2.700</span></p>
-  </aside>
+  <div class="stage" id="stage"><canvas id="game" tabindex="0" aria-label="Spielfeld Byte-Jagd mit Punkteanzeige. Start mit Leertaste oder Klick, Steuerung mit Pfeiltasten oder W A S D, P für Pause."></canvas></div>
+  <div class="steuer" aria-label="Steuerung">
+    <button class="btn secondary" data-dir="0" aria-label="hoch">▲</button>
+    <button class="btn secondary" data-dir="1" aria-label="links">◀</button>
+    <button class="btn secondary" data-dir="2" aria-label="runter">▼</button>
+    <button class="btn secondary" data-dir="3" aria-label="rechts">▶</button>
+  </div>
+  <div id="sr" class="sr-only" role="status" aria-live="polite"></div>
 </section>
 
 <section class="pane" id="paneInfo" role="tabpanel" aria-labelledby="tabInfo" hidden>
@@ -105,7 +67,7 @@
   <div class="hero">
     <h1>Byte-Jagd</h1>
     <p>Sammle als Cursor-Bot alle Bits im Labyrinth, bevor dich die Bugs erwischen. Mit einem Patch drehst du den Spieß um und kannst die Bugs für kurze Zeit selbst fangen.</p>
-    <div class="meta">Steuerung: Pfeiltasten oder W A S D · P = Pause · auf dem Handy wischen oder die Pfeiltasten unter dem Spielfeld</div>
+    <div class="meta">Start mit Leertaste oder Klick ins Spielfeld · Steuerung: Pfeiltasten oder W A S D · P oder Klick = Pause · auf dem Handy wischen oder die Pfeiltasten unter dem Spielfeld</div>
   </div>
   <h2>Spielregeln</h2>
   <div class="legende">
