@@ -1,0 +1,11 @@
+.klein { font-size: .82rem; color: var(--mm-gedaempft); font-weight: normal; }
+.verfahren li, .begriffe dd { margin-bottom: .45rem; }
+.begriffe dt { font-weight: 600; color: var(--mm-blau); margin-top: .5rem; }
+.begriffe dd { margin-left: 1rem; }
+.schritt-kopf { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+.schritt-kopf .klein { white-space: nowrap; }
+.mm-tabelle td.wahl { text-align: center; width: 5.5rem; }
+.mm-tabelle td.wahl input { width: 1.1rem; height: 1.1rem; }
+.loesungsweg { font-size: .9rem; margin-top: .4rem; }
+.loesungsweg code { background: var(--mm-grau); padding: 0 .25rem; border-radius: 3px; }
+.ende-zahl { font-size: 2rem; font-weight: 700; color: var(--mm-blau); }

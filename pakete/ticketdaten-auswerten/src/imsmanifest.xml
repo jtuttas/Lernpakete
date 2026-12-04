@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="MMBBS_fidp_lf11c_ticketdaten" version="0.2"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
+  <organizations default="ORG_MMBBS_fidp_lf11c_ticketdaten">
+    <organization identifier="ORG_MMBBS_fidp_lf11c_ticketdaten">
+      <title>Ticketdaten auswerten – der Supportprozess in Zahlen</title>
+      <item identifier="ITEM_MMBBS_fidp_lf11c_ticketdaten" identifierref="RES_MMBBS_fidp_lf11c_ticketdaten" isvisible="true"><title>Ticketdaten auswerten – der Supportprozess in Zahlen</title></item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES_MMBBS_fidp_lf11c_ticketdaten" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="css/ticketdaten.css"/>
+      <file href="index.html"/>
+      <file href="js/ticketdaten.js"/>
+      <file href="lib/mmbbs-scorm.css"/>
+      <file href="lib/mmbbs-scorm.js"/>
+    </resource>
+  </resources>
+</manifest>

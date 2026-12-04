@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticketdaten auswerten – der Supportprozess in Zahlen</title>
+<link rel="stylesheet" href="lib/mmbbs-scorm.css">
+<link rel="stylesheet" href="css/ticketdaten.css">
+</head>
+<body>
+<header class="mm-kopf">
+  <h1>Ticketdaten auswerten – der Supportprozess in Zahlen</h1>
+  <span class="mm-beruf">Fachinformatik Daten- und Prozessanalyse · LF 11c</span>
+</header>
+<nav class="mm-reiter" role="tablist" aria-label="Bereiche">
+  <button role="tab" id="tab-auswertung" aria-controls="bereich-auswertung" aria-selected="true">Auswertung</button>
+  <button role="tab" id="tab-verfahren" aria-controls="bereich-verfahren" aria-selected="false">Verfahren &amp; Begriffe</button>
+  <span id="mmbbs-verbindung"></span>
+</nav>
+
+<main class="mm-inhalt">
+  <div id="bereich-auswertung" role="tabpanel" aria-labelledby="tab-auswertung">
+    <section class="mm-karte">
+      <h2>Ausgangslage</h2>
+      <p>Im fiktiven Modellunternehmen läuft der IT-Support so: Die <b>meldende Person</b> meldet eine Störung. Der
+        <b>First-Level-Support</b> ordnet sie ein und bearbeitet sie selbst oder gibt sie an den <b>Second-Level-Support</b> ab.
+        Nach der gemeinsamen Funktionsprüfung mit der meldenden Person wird das Ticket geschlossen; war die Prüfung
+        erfolglos, wird erneut bearbeitet. Wenn du diesen Supportprozess schon modelliert hast, kennst du den Ablauf.</p>
+      <p>Die Teamleitung möchte jetzt wissen, <b>wie lange Tickets dauern und wo sie hängen bleiben</b>. Aus dem Ticketsystem
+        liegt ein Auszug einer Woche vor. Du wertest ihn nach dem <b>vorgegebenen Verfahren</b> aus (Reiter „Verfahren &amp; Begriffe“).</p>
+      <div class="mm-hinweis">Alle Daten sind fiktiv und werden bei jedem Durchlauf neu erzeugt. Jeder Schritt hat zwei Versuche:
+        im ersten volle Punkte, im zweiten die Hälfte. Bestanden ab 60 %, dein bester Durchlauf zählt.</div>
+      <div class="mm-fortschritt" aria-live="polite">
+        <strong id="punkte-text">0 von 100 Punkten</strong>
+        <div class="mm-balken" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="balken"><span style="width:0%"></span><i style="left:60%" title="Bestehensgrenze 60 %"></i></div>
+        <span id="bester-text"></span>
+      </div>
+      <ol class="mm-schritte" id="schrittliste"></ol>
+    </section>
+
+    <section class="mm-karte" id="daten-karte">
+      <h2>Auszug aus dem Ticketsystem <span class="klein" id="woche"></span></h2>
+      <div class="mm-scroll"><table class="mm-tabelle" id="tickettabelle"></table></div>
+      <p class="klein">Eingang und Abschluss als Wochentag und Uhrzeit derselben Woche. Ein leerer Abschluss heißt: Ticket noch offen.</p>
+    </section>
+
+    <section class="mm-karte" id="schritt" aria-live="polite"></section>
+  </div>
+
+  <div id="bereich-verfahren" role="tabpanel" aria-labelledby="tab-verfahren" class="mm-versteckt">
+    <section class="mm-karte">
+      <h2>Vorgegebenes Auswertungsverfahren</h2>
+      <ol class="verfahren">
+        <li><b>V1 Datenqualität:</b> Ausgewertet werden nur <b>abgeschlossene</b> Tickets mit <b>plausiblen</b> Zeitstempeln.
+          Auszuschließen sind: noch offene Tickets (kein Abschluss), Datensätze, deren Abschluss <b>vor</b> dem Eingang liegt,
+          und <b>doppelt</b> erfasste Datensätze (gleiche Ticketnummer: das zweite Vorkommen fällt weg).</li>
+        <li><b>V2 Durchlaufzeit</b> je Ticket = Abschluss − Eingang in <b>Stunden</b>. Vereinfachung: Es zählt die Kalenderzeit,
+          Nächte zählen mit. Beispiel: Mo 16:00 bis Di 09:30 = 8 h bis Mitternacht + 9,5 h = 17,5 h.</li>
+        <li><b>V3 Lage:</b> Kennzahl für die typische Durchlaufzeit ist der <b>Median</b> der gültigen Tickets.</li>
+        <li><b>V4 Anteil</b> der Tickets, die der Second-Level-Support bearbeitet hat, an allen gültigen Tickets in Prozent,
+          auf ganze Prozent gerundet.</li>
+        <li><b>V5 Engpass:</b> Die Wartestelle mit der größten <b>mittleren Wartezeit je Fall</b> ist der Engpass.</li>
+        <li><b>V6 Darstellung</b> passend zur Frage wählen, <b>V7 Empfehlung</b> nur aus dem Ergebnis von V5 ableiten.</li>
+      </ol>
+    </section>
+    <section class="mm-karte">
+      <h2>Begriffe</h2>
+      <dl class="begriffe">
+        <dt>Durchlaufzeit</dt><dd>Zeit vom Eingang einer Meldung bis zum Schließen des Tickets, also über alle Bearbeitungs- und Wartezeiten.</dd>
+        <dt>Median</dt><dd>Der mittlere Wert, wenn man alle Werte der Größe nach sortiert. Bei einer <b>ungeraden</b> Anzahl ist es
+          der Wert genau in der Mitte, z. B. 2, 3, <b>7</b>, 9, 20 → 7. Bei einer <b>geraden</b> Anzahl ist es der Mittelwert der beiden
+          mittleren Werte, z. B. 2, 3, 7, 20 → (3 + 7) : 2 = 5. Einzelne sehr lange Tickets verschieben den Median kaum, den
+          Mittelwert dagegen stark.</dd>
+        <dt>Anteil in Prozent</dt><dd>Teil : Ganzes · 100. Beispiel: 3 von 12 Tickets → 3 : 12 · 100 = 25 %.</dd>
+        <dt>Mittlere Wartezeit je Fall</dt><dd>Summe der Wartezeiten an einer Stelle : Anzahl der Fälle, die dort gewartet haben.</dd>
+        <dt>Engpass</dt><dd>Die Stelle im Prozess, an der ein Ticket im Schnitt am längsten wartet. Eine große <b>Summe</b> kann auch
+          nur bedeuten, dass dort viele Fälle vorbeikommen.</dd>
+        <dt>Histogramm</dt><dd>Säulendiagramm über Klassen eines Zahlenwerts (z. B. 0 bis unter 8 h, 8 bis unter 16 h …).
+          Die Höhe zeigt, wie viele Werte in der Klasse liegen. Es zeigt die <b>Verteilung</b> einer Größe.</dd>
+        <dt>Kreisdiagramm</dt><dd>Zeigt die <b>Anteile</b> eines Ganzen; alle Teile zusammen ergeben 100 %.</dd>
+        <dt>Säulendiagramm</dt><dd>Vergleicht einen Wert über wenige <b>Kategorien</b> (z. B. je Abteilung oder je Prozessstelle).</dd>
+        <dt>Liniendiagramm</dt><dd>Zeigt eine <b>Entwicklung</b> entlang einer sinnvollen Reihenfolge, meist der Zeit.</dd>
+      </dl>
+    </section>
+    <section class="mm-karte">
+      <h2>Bewertung</h2>
+      <p>Sieben Schritte, zusammen 100 Punkte: V1 20, V2 15, V3 15, V4 10, V5 20, V6 10, V7 10. Erster Versuch volle Punkte,
+        zweiter Versuch die Hälfte, danach wird der Lösungsweg gezeigt. Moodle erhält dein bestes Ergebnis in Prozent;
+        bestanden ab 60 %. Mit „Neuer Durchlauf“ bekommst du neue Daten.</p>
+    </section>
+  </div>
+</main>
+<script src="lib/mmbbs-scorm.js"></script>
+<script src="js/ticketdaten.js"></script>
+</body>
+</html>
