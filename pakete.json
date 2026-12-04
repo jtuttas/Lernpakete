@@ -83,5 +83,31 @@
     "formate": [],
     "zip": "pakete/byte-jagd/Byte_Jagd_SCORM.zip",
     "stand": "2026-12-04"
+  },
+  {
+    "slug": "ticketdaten-auswerten",
+    "titel": "Ticketdaten auswerten – der Supportprozess in Zahlen",
+    "beschreibung": "Fiktive Ticketdaten eines IT-Supportprozesses nach einem vorgegebenen Verfahren auswerten: Datenqualität prüfen (offene, unplausible und doppelte Datensätze), Durchlaufzeit, Median und Anteil berechnen, den Engpass über die mittlere Wartezeit je Fall bestimmen (Falle: größte Summe), passende Darstellung wählen und eine Empfehlung ableiten. Jeder Durchlauf erzeugt neue Daten, mit Prozessskizze, Zeitachse und Diagrammen. Im MMBbS-Design; Prototyp, fachlich noch nicht freigegeben.",
+    "zielgruppe": "FIDP",
+    "lernfeld": "LF 11c – Prozesse analysieren und gestalten",
+    "kapitel": [
+      "V1 Datenqualität",
+      "V2 Durchlaufzeit",
+      "V3 Median",
+      "V4 Anteil",
+      "V5 Engpass",
+      "V6 Darstellung",
+      "V7 Empfehlung"
+    ],
+    "kapitel_anzahl": 7,
+    "test_aufgaben": 7,
+    "bestehen_pct": 60,
+    "formate": [
+      "Multiple Choice",
+      "Zahleneingabe",
+      "Single Choice"
+    ],
+    "zip": "pakete/ticketdaten-auswerten/Ticketdaten_Auswerten_SCORM.zip",
+    "stand": "2026-12-04"
   }
 ]

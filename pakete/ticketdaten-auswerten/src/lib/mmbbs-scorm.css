@@ -1,0 +1,80 @@
+/* MMBbS-SCORM-Bibliothek: gemeinsamer Stil (Farben aus den MMBbS-Kursvorlagen). Keine externen Schriften oder Dateien. */
+:root {
+  --mm-blau: #1e3c72;
+  --mm-blau2: #2a5298;
+  --mm-violett: #667eea;
+  --mm-violett2: #764ba2;
+  --mm-gruen: #2e7d32;
+  --mm-gruen-hell: #e8f5e9;
+  --mm-orange: #ff9800;
+  --mm-orange-hell: #fff3e0;
+  --mm-rot: #c62828;
+  --mm-rot-hell: #ffebee;
+  --mm-grau: #f8f9fa;
+  --mm-linie: #dfe3e8;
+  --mm-text: #1f2933;
+  --mm-gedaempft: #52606d;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--mm-text); background: #eef1f6; line-height: 1.5; }
+
+.mm-kopf { background: linear-gradient(135deg, var(--mm-blau), var(--mm-blau2)); color: #fff; padding: .7rem 1.2rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; border-bottom: 4px solid var(--mm-orange); }
+.mm-kopf h1 { font-size: 1.25rem; margin: 0; flex: 1; }
+.mm-kopf .mm-beruf { font-size: .85rem; opacity: .9; }
+
+.mm-reiter { display: flex; gap: .2rem; background: #fff; border-bottom: 1px solid var(--mm-linie); padding: 0 1rem; align-items: center; flex-wrap: wrap; }
+.mm-reiter button { background: none; border: 0; border-bottom: 3px solid transparent; padding: .6rem .9rem; font: inherit; color: var(--mm-gedaempft); cursor: pointer; }
+.mm-reiter button[aria-selected="true"] { color: var(--mm-blau); border-bottom-color: var(--mm-blau); font-weight: 600; }
+.mm-reiter button:focus-visible { outline: 3px solid var(--mm-violett); outline-offset: -3px; }
+#mmbbs-verbindung { margin-left: auto; font-size: .8rem; }
+.mmbbs-verbunden { color: var(--mm-gruen); }
+.mmbbs-offline { color: var(--mm-gedaempft); }
+
+.mm-inhalt { max-width: 980px; margin: 0 auto; padding: 1rem; }
+.mm-karte { background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.08); padding: 1.1rem 1.3rem; margin-bottom: 1rem; }
+.mm-karte h2 { margin: 0 0 .5rem; font-size: 1.15rem; color: var(--mm-blau); }
+.mm-karte h3 { margin: 1rem 0 .4rem; font-size: 1rem; color: var(--mm-blau2); }
+
+.mm-fortschritt { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.mm-balken { flex: 1; min-width: 180px; height: 14px; background: var(--mm-linie); border-radius: 7px; position: relative; overflow: hidden; }
+.mm-balken > span { display: block; height: 100%; background: linear-gradient(90deg, var(--mm-violett), var(--mm-violett2)); transition: width .4s; }
+.mm-balken > i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--mm-orange); }
+.mm-schritte { display: flex; gap: .3rem; flex-wrap: wrap; margin: .6rem 0 0; padding: 0; list-style: none; }
+.mm-schritte li { font-size: .8rem; padding: .15rem .55rem; border-radius: 999px; background: var(--mm-grau); border: 1px solid var(--mm-linie); color: var(--mm-gedaempft); }
+.mm-schritte li.aktiv { background: var(--mm-blau); color: #fff; border-color: var(--mm-blau); }
+.mm-schritte li.voll { background: var(--mm-gruen-hell); color: var(--mm-gruen); border-color: #a5d6a7; }
+.mm-schritte li.teil { background: var(--mm-orange-hell); color: #8a5300; border-color: #ffcc80; }
+.mm-schritte li.null { background: var(--mm-rot-hell); color: var(--mm-rot); border-color: #ef9a9a; }
+
+.mm-tabelle { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0; }
+.mm-tabelle th, .mm-tabelle td { border: 1px solid var(--mm-linie); padding: .35rem .5rem; text-align: left; }
+.mm-tabelle th { background: var(--mm-grau); color: var(--mm-blau); }
+.mm-tabelle td.zahl, .mm-tabelle th.zahl { text-align: right; font-variant-numeric: tabular-nums; }
+.mm-tabelle tr.aus td { color: #9aa5b1; text-decoration: line-through; }
+.mm-scroll { overflow-x: auto; }
+
+.mm-hinweis { background: #eef2ff; border-left: 4px solid var(--mm-violett); padding: .6rem .8rem; border-radius: 4px; margin: .6rem 0; font-size: .92rem; }
+.mm-rueck { padding: .6rem .8rem; border-radius: 6px; margin: .7rem 0 0; }
+.mm-rueck.gut { background: var(--mm-gruen-hell); border-left: 4px solid var(--mm-gruen); }
+.mm-rueck.halb { background: var(--mm-orange-hell); border-left: 4px solid var(--mm-orange); }
+.mm-rueck.falsch { background: var(--mm-rot-hell); border-left: 4px solid var(--mm-rot); }
+
+.mm-feld { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: .5rem 0; }
+.mm-feld input[type=text], .mm-feld input[type=number] { font: inherit; padding: .35rem .5rem; width: 9rem; border: 1px solid #b8c2cc; border-radius: 5px; }
+.mm-optionen { display: grid; gap: .4rem; margin: .5rem 0; }
+.mm-optionen label { display: flex; gap: .6rem; align-items: flex-start; padding: .45rem .6rem; border: 1px solid var(--mm-linie); border-radius: 6px; cursor: pointer; background: #fff; }
+.mm-optionen label:hover { border-color: var(--mm-violett); }
+.mm-knopf { font: inherit; background: var(--mm-blau); color: #fff; border: 0; border-radius: 6px; padding: .5rem 1rem; cursor: pointer; }
+.mm-knopf:hover { background: var(--mm-blau2); }
+.mm-knopf:disabled { background: #9aa5b1; cursor: default; }
+.mm-knopf.zweit { background: #fff; color: var(--mm-blau); border: 1px solid var(--mm-blau); }
+.mm-knopf:focus-visible { outline: 3px solid var(--mm-orange); outline-offset: 2px; }
+.mm-leiste { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .8rem; }
+
+figure.mm-skizze { margin: .6rem 0; }
+figure.mm-skizze svg { max-width: 100%; height: auto; display: block; }
+figure.mm-skizze figcaption { font-size: .8rem; color: var(--mm-gedaempft); }
+.mm-versteckt { display: none !important; }
+@media (max-width: 640px) { .mm-inhalt { padding: .5rem; } .mm-karte { padding: .9rem; } }
+@media print { .mm-reiter, .mm-leiste { display: none; } body { background: #fff; } }

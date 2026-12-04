@@ -7,11 +7,12 @@ Jedes Paket enthält Infoseiten mit interaktiven Werkzeugen, Kurz-Checks, einen 
 
 | Paket | Zielgruppe | Lernfeld | Kapitel | Testaufgaben | Download (RAW) | Beschreibung | Stand |
 |---|---|---|---|---|---|---|---|
+| **Ticketdaten auswerten – der Supportprozess in Zahlen** | FIDP | LF 11c – Prozesse analysieren und gestalten | 7 | 7 | [⬇ ZIP](https://raw.githubusercontent.com/RainerHorn/Lernpakete/main/pakete/ticketdaten-auswerten/Ticketdaten_Auswerten_SCORM.zip) | [Details](pakete/ticketdaten-auswerten/README.md) | 2026-12-04 |
 | **Byte-Jagd (Labyrinth-Spiel)** | alle Klassen | Spiel / Motivation | 1 | 0 | [⬇ ZIP](https://raw.githubusercontent.com/jtuttas/Lernpakete/main/pakete/byte-jagd/Byte_Jagd_SCORM.zip) | [Details](pakete/byte-jagd/README.md) | 2026-12-04 |
 | **Quadratische Ergänzung** | FIAE, FISI, FIDP | Mathematische Grundlagen | 8 | 16 | [⬇ ZIP](https://raw.githubusercontent.com/jtuttas/Lernpakete/main/pakete/quadratische-ergaenzung/Quadratische_Ergaenzung_SCORM.zip) | [Details](pakete/quadratische-ergaenzung/README.md) | 2026-12-03 |
 | **Zahlensysteme: binär, oktal, hexadezimal** | FIAE, FISI, FIDP | Grundstufe (1. Ausbildungsjahr) | 11 | 16 | [⬇ ZIP](https://raw.githubusercontent.com/jtuttas/Lernpakete/main/pakete/zahlensysteme/Zahlensysteme_SCORM.zip) | [Details](pakete/zahlensysteme/README.md) | 2026-12-03 |
 
-Anzahl Pakete: **3**
+Anzahl Pakete: **4**
 
 ## In Moodle verwenden
 
