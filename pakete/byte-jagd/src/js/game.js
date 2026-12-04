@@ -51,11 +51,18 @@
   var cv = document.getElementById('game'), ctx = cv.getContext('2d');
   var DPR = Math.min(2, window.devicePixelRatio || 1);
   var HUD_TOP = 46, HUD_BOT = 40;                       // Arcade-Leisten im Spielfeld
-  var VIEW_W = COLS * T, VIEW_H = ROWS * T + HUD_TOP + HUD_BOT;   // logische Fläche 504 × 590
+  var SIDE = 132;                                       // Breite der Seitenspalten im Querformat
+  var MAZE = COLS * T;                                  // Labyrinth 504 × 504
+  var layout = 'stack', OX = 0, OY = HUD_TOP;             // stack: Leisten oben/unten · side: Spalten links/rechts
+  var VIEW_W = MAZE, VIEW_H = MAZE + HUD_TOP + HUD_BOT;
   var stage = document.getElementById('stage');
   function fit() {
     var w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
+    // Anordnung wählen, bei der das Labyrinth am größten wird
+    var kStack = Math.min(w / MAZE, h / (MAZE + HUD_TOP + HUD_BOT)), kSide = Math.min(w / (MAZE + 2 * SIDE), h / MAZE);
+    if (kSide > kStack) { layout = 'side'; VIEW_W = MAZE + 2 * SIDE; VIEW_H = MAZE; OX = SIDE; OY = 0; }
+    else { layout = 'stack'; VIEW_W = MAZE; VIEW_H = MAZE + HUD_TOP + HUD_BOT; OX = 0; OY = HUD_TOP; }
     var k = Math.max(0.4, Math.min(w / VIEW_W, h / VIEW_H));
     var cw = Math.floor(VIEW_W * k), ch = Math.floor(VIEW_H * k);
     cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
@@ -317,6 +324,7 @@
     ctx.fillStyle = C.player; ctx.fillRect(x - s / 4 - 1, y - s / 6, 3, 3); ctx.fillRect(x + s / 4 - 2, y - s / 6, 3, 3);
   }
   function drawHud(time) {
+    if (layout === 'side') return drawHudSide(time);
     var W = VIEW_W, H = VIEW_H, yb = HUD_TOP + ROWS * T;
     // obere Leiste: Punkte · Bestwert · Level
     ctx.fillStyle = C.player; ctx.fillRect(0, 0, W, HUD_TOP);
@@ -334,11 +342,34 @@
     ctx.fillStyle = C.patch; ctx.fillRect(bx + bw * PASS / 100 - 1, by - 3, 3, 14);
     txt('BITS', W - 12, yb + 11, 10, C.wall, 'right'); txt(String(bitsLeft), W - 12, yb + 27, 15, C.creme, 'right');
   }
+  function drawHudSide(time) {
+    var H = VIEW_H, L = 0, R = SIDE + MAZE, cx = SIDE / 2, pc = pct(score || 0);
+    ctx.fillStyle = C.player; ctx.fillRect(L, 0, SIDE, H); ctx.fillRect(R, 0, SIDE, H);
+    ctx.fillStyle = C.patch; ctx.fillRect(SIDE - 3, 0, 3, H); ctx.fillRect(R, 0, 3, H);
+    // links: Punkte · Bestwert · Level
+    txt('PUNKTE', cx, 40, 11, C.wall, 'center'); txt(fmt(score), cx, 66, 24, C.creme, 'center');
+    txt('BESTWERT', cx, 130, 11, C.wall, 'center'); txt(fmt(best), cx, 154, 19, C.creme, 'center');
+    txt('LEVEL', cx, 218, 11, C.wall, 'center'); txt(String(level || 1), cx, 246, 26, C.creme, 'center');
+    txt('P = Pause', cx, H - 28, 10, C.wall, 'center', 'normal');
+    // rechts: Leben · Moodle-Fortschritt (senkrecht) · Bits
+    var rx = R + SIDE / 2;
+    txt('LEBEN', rx, 40, 11, C.wall, 'center');
+    for (var i = 0; i < Math.max(0, lives); i++) miniBot(rx - 24 + i * 24, 66, 16);
+    txt('MOODLE', rx, 112, 11, C.wall, 'center'); txt(pc + ' %', rx, 134, 19, C.creme, 'center');
+    var bw = 18, bh = 230, bx = rx - bw / 2, by = 154;
+    ctx.fillStyle = 'rgba(251,248,244,.25)'; ctx.fillRect(bx, by, bw, bh);
+    ctx.fillStyle = pc >= PASS ? '#dcefe0' : C.creme; ctx.fillRect(bx, by + bh * (1 - pc / 100), bw, bh * pc / 100);
+    var my = by + bh * (1 - PASS / 100);
+    ctx.fillStyle = C.patch; ctx.fillRect(bx - 6, my - 1, bw + 12, 3);
+    txt(PASS + ' %', bx + bw + 8, my, 10, C.patch, 'left');
+    txt(pc >= PASS ? 'BESTANDEN' : 'ZIEL ' + PASS + ' %', rx, by + bh + 16, 10, C.wall, 'center');
+    txt('BITS', rx, H - 50, 11, C.wall, 'center'); txt(String(bitsLeft), rx, H - 28, 19, C.creme, 'center');
+  }
   function panel(h) {   // halbtransparente Tafel über dem Labyrinth
-    var w = 420, x = (VIEW_W - w) / 2, y = (ROWS * T - h) / 2;
+    var w = 420, x = (MAZE - w) / 2, y = (ROWS * T - h) / 2;
     ctx.fillStyle = 'rgba(20,81,137,.94)'; ctx.fillRect(x, y, w, h);
     ctx.fillStyle = C.patch; ctx.fillRect(x, y + h - 4, w, 4);
-    return { x: x, y: y, w: w, cx: VIEW_W / 2 };
+    return { x: x, y: y, w: w, cx: MAZE / 2 };
   }
   function drawTitle(time) {
     var b = panel(330), y = b.y + 34;
@@ -455,7 +486,7 @@
     txt(msg, x, y, 15, C.creme, 'center');
   }
   function draw(time) {
-    ctx.save(); ctx.translate(0, HUD_TOP);
+    ctx.save(); ctx.translate(OX, OY);
     drawWalls(); drawItems(time);
     if (phase !== 'title') { bugs.forEach(function (b) { drawBug(b, time); }); drawPlayer(); }
     drawOverlay(time);
