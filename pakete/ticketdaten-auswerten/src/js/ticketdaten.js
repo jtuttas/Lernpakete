@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var TAGE = ['Mo', 'Di', 'Mi', 'Do', 'Fr'];
-  var PUNKTE = [20, 15, 15, 10, 20, 10, 10];
+  var PUNKTE = [20, 14, 16, 10, 20, 10, 10];   // nur gerade Werte: der zweite Versuch gibt immer ganze Punkte
   var NAMEN = ['V1 Datenqualität', 'V2 Durchlaufzeit', 'V3 Median', 'V4 Anteil', 'V5 Engpass', 'V6 Darstellung', 'V7 Empfehlung'];
   var WARTE = ['W1 Warten auf Einordnung durch First-Level', 'W2 Warten auf Übernahme durch Second-Level',
     'W3 Warten auf Rückmeldung der meldenden Person (Funktionsprüfung)'];
@@ -266,7 +266,7 @@
         return '<p>Bestimme nach <b>V3</b> den <b>Median</b> der Durchlaufzeiten aller ' + D.n + ' gültigen Tickets (Spalte in der Tabelle oben). '
           + 'Runde auf zwei Nachkommastellen.</p>' + feld('Median in h');
       },
-      pruefe: function (v) { return v !== null && Math.abs(v - D.median) <= 0.0051; },
+      pruefe: function (v) { return v !== null && Math.abs(v - Math.round(D.median * 100) / 100) < 1e-6; },
       tipp: function () {
         return 'Sortiere die ' + D.n + ' Werte der Größe nach. ' + (D.n % 2
           ? 'Bei einer ungeraden Anzahl ist der Median der Wert genau in der Mitte (der ' + ((D.n + 1) / 2) + '.).'
@@ -283,7 +283,7 @@
         return '<p>Berechne nach <b>V4</b> den Anteil der gültigen Tickets, die der <b>Second-Level-Support</b> bearbeitet hat. '
           + 'Runde auf ganze Prozent.</p>' + feld('Anteil in %');
       },
-      pruefe: function (v) { return v !== null && Math.abs(v - D.anteil) <= 0.5 + 1e-9; },
+      pruefe: function (v) { return v !== null && Math.abs(v - Math.round(D.anteil)) < 1e-6; },
       tipp: 'Zähle nur unter den gültigen Tickets: ausgeschlossene Datensätze zählen weder im Teil noch im Ganzen.',
       loesung: function () { return D.k2 + ' von ' + D.n + ' gültigen Tickets → ' + D.k2 + ' : ' + D.n + ' · 100 = <b>' + gerundet(D.anteil, 0) + ' %</b>.'; }
     },
@@ -393,10 +393,10 @@
     if (v === null) { rueck('halb', 'Bitte zuerst eine Antwort eingeben oder auswählen.'); return; }
     var ok = S.pruefe(v);
     if (ok || st.vers[i] >= 1) {
-      st.pkt[i] = ok ? (st.vers[i] === 0 ? PUNKTE[i] : Math.round(PUNKTE[i] / 2)) : 0;
+      st.pkt[i] = ok ? (st.vers[i] === 0 ? PUNKTE[i] : PUNKTE[i] / 2) : 0;
       st.erledigt.push(i);
+      MMBBS.ergebnis(summe());                    // zuerst die Bestleistung aktualisieren, dann mit ihr speichern
       sichern();
-      MMBBS.ergebnis(summe());
       zeigeErgebnis(i, true);
       fortschritt(); tabelle();
       el('schritt').querySelector('.schritt-kopf .klein').textContent = kopf(i);
