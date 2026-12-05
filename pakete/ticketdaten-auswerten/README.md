@@ -6,7 +6,7 @@ Fiktive Ticketdaten eines IT-Supportprozesses nach einem vorgegebenen Verfahren 
 - **Lernfeld:** LF 11c – Prozesse analysieren und gestalten (Lehrplaninhalt „Analyse vorhandener Prozessdaten mit vorgegebenem Auswertungsverfahren“)
 - **Abschlusstest:** 7 Aufgaben, bestanden ab 60 %
 - **Aufgabenformate:** Multiple Choice, Zahleneingabe, Single Choice
-- **Stand:** 2026-12-05 (Version 0.3, Prototyp)
+- **Stand:** 2026-12-05 (Version 0.3.1, Prototyp)
 
 ## Kapitel
 

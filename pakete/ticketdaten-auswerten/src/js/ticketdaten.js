@@ -450,7 +450,11 @@
   MMBBS.start({ paket: 'fidp-lf11c-ticketdaten', bestehen: 60 });
   var alt = MMBBS.laden();
   if (alt && alt.s) {
-    neu(alt.s); st.schritt = Math.min(alt.n || 0, 7); st.pkt = alt.p || st.pkt; st.vers = alt.v || st.vers; st.erledigt = alt.e || [];
+    neu(alt.s); st.schritt = Math.min(alt.n || 0, 7); st.vers = alt.v || st.vers; st.erledigt = alt.e || [];
+    // Punkte aus dem Verlauf neu berechnen statt übernehmen: Ein Zwischenstand älterer Versionen (andere Gewichtung,
+    // z. B. v0.2 mit 15/15) ergäbe sonst mehr als 100 Punkte. Richtig = gespeicherte Punkte > 0.
+    var altP = alt.p || [];
+    st.pkt = PUNKTE.map(function (max, i) { return erledigt(i) && altP[i] > 0 ? (st.vers[i] ? max / 2 : max) : 0; });
   } else { neu(); sichern(); }
   zeigeSchritt();
 
